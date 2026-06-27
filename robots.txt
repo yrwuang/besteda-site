@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://besteda.com/sitemap.xml
