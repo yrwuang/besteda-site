@@ -1,7 +1,7 @@
 # Public Content Notes
 
-The source presentation contains company branding, confidentiality labels, internal UI screenshots, and internal engineering material.
+The public BestEDA website is written around MySTDF as an end-to-end STDF conversion and engineering analytics platform.
 
-For the public BestEDA website, this package uses the presentation only as a source for high-level product concepts and messaging. It does not republish confidential screenshots or third-party branding.
+Published screenshots use demo data, synthetic identifiers, and public-safe labels. Product copy should avoid client identifiers, internal paths, private file names, unreleased program names, outside branding, and unapproved quantified performance claims.
 
 Before public launch, review all marketing claims and confirm that any quantified performance statements have supporting evidence and approval.

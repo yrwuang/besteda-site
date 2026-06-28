@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BestEDA | STDF Conversion, Engineering Analytics and AI Root Cause</title>
-  <meta name="description" content="MySTDF converts large STDF files into structured SQLite databases and connects the data to wafer analysis, yield investigation, site comparison, AI-assisted root-cause analysis, and automated engineering reports.">
+  <title>BestEDA | STDF Conversion, Excel Export, Engineering Analytics and AI Root Cause</title>
+  <meta name="description" content="MySTDF converts large STDF files into SQLite databases, engineering-ready Excel workbooks, wafer and yield analytics, AI-assisted root-cause evidence, and automated engineering reports.">
   <meta name="theme-color" content="#07131f">
   <link rel="canonical" href="https://besteda.com/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -31,9 +31,10 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-menu>
         <a href="#stdf-converter">STDF Converter</a>
+        <a href="#stdf-excel">Excel Output</a>
         <a href="#analytics">Analytics</a>
         <a href="#project-manager">Project Manager</a>
-        <a href="#architecture">AI &amp; Reports</a>
+        <a href="#ai-decision-demo">AI &amp; Reports</a>
         <a href="#download">Download</a>
         <a class="nav-cta" href="#contact">Contact</a>
       </nav>
@@ -45,10 +46,13 @@
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="shell hero-layout">
         <div class="hero-copy reveal">
-          <p class="eyebrow">MySTDF 繚 STDF Conversion and Engineering Intelligence</p>
+          <p class="eyebrow">MySTDF | STDF Conversion and Engineering Intelligence</p>
           <h1>Convert STDF at Scale. <span>Analyze with Confidence.</span></h1>
           <p class="hero-lead">
-            MySTDF converts large STDF and compressed archive files into structured, analysis-ready outputs using efficient local processing. The converted data connects directly to wafer analysis, yield investigation, site comparison, AI-assisted root-cause analysis, and automated reporting.
+            MySTDF converts large STDF and archive files into structured, analysis-ready outputs, connects the converted data to wafer and yield analytics, and assists engineers with root-cause evidence, recommended actions, and automated reports.
+          </p>
+          <p class="hero-support">
+            Efficient local processing connects STDF conversion directly to wafer analysis, yield investigation, site comparison, AI-assisted root-cause analysis, and automated reporting.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="https://github.com/yrwuang/MySTDF_Tools/releases/latest" target="_blank" rel="noopener">Download Latest Release</a>
@@ -59,23 +63,24 @@
             <span>STDF / Archive</span>
             <span>Transfer Tool</span>
             <span>SQLite / Excel / PPT</span>
-            <span>Analytics</span>
-            <span>AI Root Cause</span>
+            <span>Engineering Analytics</span>
+            <span>Project Yield</span>
+            <span>AI Evidence</span>
             <span>Auto Report</span>
           </div>
         </div>
 
-        <div class="product-visual reveal" aria-label="Illustration of MySTDF engineering analytics">
+        <div class="product-visual reveal" aria-label="Illustration of the MySTDF engineering workspace">
           <div class="visual-topbar">
             <div class="window-dots"><i></i><i></i><i></i></div>
-            <span>MySTDF 繚 Engineering Workspace</span>
+            <span>MySTDF Engineering Workspace</span>
             <b>LOCAL</b>
           </div>
           <div class="visual-body">
             <div class="metric-strip">
+              <article><small>Converted Files</small><strong>128</strong><em>SQLite + Excel</em></article>
               <article><small>Wafer Yield</small><strong>97.84%</strong><em>Stable</em></article>
               <article><small>Risk Tests</small><strong>12</strong><em>3 high</em></article>
-              <article><small>Site Delta</small><strong>1.9%</strong><em>Site 4</em></article>
             </div>
 
             <div class="visual-grid">
@@ -113,7 +118,7 @@
                 <div class="card-title"><span>Root-cause candidates</span><small>Ranked evidence</small></div>
                 <ol>
                   <li><b>Site distribution shift</b><span>High</span></li>
-                  <li><b>Continuity OS tail</b><span>Medium</span></li>
+                  <li><b>Continuity tail behavior</b><span>Medium</span></li>
                   <li><b>Edge-ring wafer pattern</b><span>Medium</span></li>
                 </ol>
               </section>
@@ -126,10 +131,10 @@
     <section class="section converter" id="stdf-converter">
       <div class="shell two-column media-left">
         <figure class="screenshot-figure reveal">
-          <button class="screenshot-button" type="button" data-lightbox-src="assets/screenshots/stdf-transfer-tool.png" data-lightbox-alt="MySTDF Transfer Tool converting a demo STDF file into SQLite, Excel, and PowerPoint outputs">
+          <button class="screenshot-button" type="button" data-lightbox-src="assets/screenshots/stdf-transfer-tool.png" data-lightbox-alt="MySTDF Transfer Tool converting an STDF file into database, Excel, and automated report outputs.">
             <picture>
               <source srcset="assets/screenshots/stdf-transfer-tool.webp" type="image/webp">
-              <img src="assets/screenshots/stdf-transfer-tool.png" alt="MySTDF Transfer Tool showing demo STDF file selection, database output, optional Excel and PPT outputs, progress bars, status, and transfer log" loading="lazy" decoding="async">
+              <img src="assets/screenshots/stdf-transfer-tool.png" width="1498" height="682" alt="MySTDF Transfer Tool converting an STDF file into database, Excel, and automated report outputs." loading="lazy" decoding="async">
             </picture>
             <span class="sr-only">Open STDF Transfer Tool screenshot</span>
           </button>
@@ -142,6 +147,10 @@
           <p>
             MySTDF starts by converting raw STDF or archive files into structured outputs for downstream engineering analysis. The transfer engine is designed for large production files and uses efficient local processing without loading the complete dataset into memory.
           </p>
+          <div class="output-strip" aria-label="MySTDF conversion input and outputs">
+            <span><b>Input:</b> STDF / Archive</span>
+            <span><b>Outputs:</b> SQLite DB -> Excel -> PPT Report</span>
+          </div>
           <ul class="feature-list">
             <li>STDF and compressed archive input</li>
             <li>Chunked processing for large files</li>
@@ -153,6 +162,45 @@
             <li>Portable Windows deployment</li>
             <li>No Python installation required for the packaged release</li>
           </ul>
+          <a class="button button-inline" href="#stdf-excel">View Excel Output</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section excel-section" id="stdf-excel">
+      <div class="shell">
+        <div class="section-heading centered reveal">
+          <p class="eyebrow">Engineering-Ready Excel Output</p>
+          <h2>STDF to Excel: Engineering-Ready Data, Not a Raw Dump</h2>
+          <p>
+            MySTDF converts STDF records into an engineering-oriented Excel workbook that combines test-item statistics, device-level metadata, and individual measurement values. Highlighted cells help engineers quickly identify failed or flagged results and trace them back to the corresponding device, site, bin, coordinate, and first-fail information.
+          </p>
+        </div>
+
+        <figure class="screenshot-figure wide excel-shot reveal">
+          <button class="screenshot-button" type="button" data-lightbox-src="assets/screenshots/stdf-to-excel-overview.png" data-lightbox-alt="Annotated MySTDF Excel output showing test statistics, device metadata, measurement values, and highlighted failed or error-flagged results.">
+            <picture>
+              <source srcset="assets/screenshots/stdf-to-excel-overview.webp" type="image/webp">
+              <img src="assets/screenshots/stdf-to-excel-overview.png" width="1600" height="930" alt="Annotated MySTDF Excel output showing test statistics, device metadata, measurement values, and highlighted failed or error-flagged results." loading="lazy" decoding="async">
+            </picture>
+            <span class="sr-only">Open STDF to Excel overview screenshot</span>
+          </button>
+          <figcaption>The MySTDF Excel output combines test statistics, device metadata, and detailed measurement values in one engineering-friendly workbook.</figcaption>
+        </figure>
+
+        <div class="text-card-grid reveal">
+          <article>
+            <h3>Test-Level Statistics</h3>
+            <p>Review limits, fail rate, Cpk, sigma, mean, percentiles, minimum, maximum, and device count for every exported test item.</p>
+          </article>
+          <article>
+            <h3>Device-Level Traceability</h3>
+            <p>Trace every value to its device number, site, hard bin, soft bin, wafer coordinate, first fail, last fail, and pass/fail status.</p>
+          </article>
+          <article>
+            <h3>Fast Failure Localization</h3>
+            <p>Highlighted results allow engineers to move quickly from an abnormal value to the affected test item and device without manually searching the complete workbook.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -163,22 +211,22 @@
           <p class="eyebrow">Conversion Pipeline</p>
           <h2>Convert Once. Reuse the Data Across Engineering Workflows.</h2>
           <p>
-            The structured database becomes the reusable data foundation for TSR analysis, wafer maps, site comparison, bin analysis, correlation, project trends, and automated reporting.
+            The structured outputs become the reusable data foundation for TSR analysis, wafer maps, site comparison, bin analysis, correlation, project trends, and automated reporting.
           </p>
         </div>
 
         <div class="pipeline reveal" aria-label="MySTDF conversion pipeline">
-          <article><span>01</span><b>STDF / STDF.GZ</b></article>
-          <i aria-hidden="true">&rarr;</i>
+          <article><span>01</span><b>STDF / STDF.GZ / Archive</b></article>
+          <i aria-hidden="true">-></i>
           <article><span>02</span><b>Transfer Engine</b></article>
-          <i aria-hidden="true">&rarr;</i>
-          <article><span>03</span><b>SQLite Database</b></article>
-          <i aria-hidden="true">&rarr;</i>
+          <i aria-hidden="true">-></i>
+          <article><span>03</span><b>SQLite DB / Excel / PPT</b></article>
+          <i aria-hidden="true">-></i>
           <article><span>04</span><b>Engineering Analytics</b></article>
-          <i aria-hidden="true">&rarr;</i>
+          <i aria-hidden="true">-></i>
           <article><span>05</span><b>AI Root Cause</b></article>
-          <i aria-hidden="true">&rarr;</i>
-          <article><span>06</span><b>Auto Report</b></article>
+          <i aria-hidden="true">-></i>
+          <article><span>06</span><b>Engineering Action</b></article>
         </div>
       </div>
     </section>
@@ -189,22 +237,60 @@
           <p class="eyebrow">Engineering Analytics</p>
           <h2>One Test. Multiple Engineering Views.</h2>
           <p>
-            Select a test once and verify its wafer pattern, parametric behavior, zone trend, cumulative distribution, and site variation in one synchronized engineering workspace.
+            MySTDF helps engineers understand one test through an integrated workspace that combines fail ranking, wafer map behavior, spatial distribution, zone trends, by-site comparison, and correlation-based pattern review.
           </p>
         </div>
 
         <figure class="screenshot-figure wide reveal">
-          <button class="screenshot-button" type="button" data-lightbox-src="assets/screenshots/engineering-combo-plot.png" data-lightbox-alt="Engineering combo plot with fail wafer map, parametric wafer map, zone trend, cumulative distribution, and by-site box plot">
+          <button class="screenshot-button" type="button" data-lightbox-src="assets/screenshots/smart-analysis-ui-overview.png" data-lightbox-alt="Annotated MySTDF analysis interface showing fail ranking, wafer maps, distributions, site comparison, and correlation analysis.">
             <picture>
-              <source srcset="assets/screenshots/engineering-combo-plot.webp" type="image/webp">
-              <img src="assets/screenshots/engineering-combo-plot.png" alt="Anonymized MySTDF engineering combo plot showing fail wafer map, parametric wafer map, zone and edge trend, cumulative distribution, and by-site comparison" loading="lazy" decoding="async">
+              <source srcset="assets/screenshots/smart-analysis-ui-overview.webp" type="image/webp">
+              <img src="assets/screenshots/smart-analysis-ui-overview.png" width="1280" height="597" alt="Annotated MySTDF analysis interface showing fail ranking, wafer maps, distributions, site comparison, and correlation analysis." loading="lazy" decoding="async">
             </picture>
-            <span class="sr-only">Open engineering combo plot screenshot</span>
+            <span class="sr-only">Open Smart Analysis UI overview screenshot</span>
           </button>
-          <figcaption>Synchronized visual analysis helps engineers connect spatial patterns, distributions, limits, and site behavior.</figcaption>
+          <figcaption>The MySTDF analysis UI connects fail ranking, map behavior, distribution patterns, and correlation views in one synchronized engineering workflow.</figcaption>
         </figure>
 
-        <div class="label-row reveal" aria-label="Engineering analysis views">
+        <div class="text-card-grid reveal">
+          <article>
+            <h3>Fail Ranking Table</h3>
+            <p>Automatically prioritize failing items using fail percentage, AI classification, test type, limit behavior, discrete behavior, outlier signatures, and heavy-tail detection.</p>
+          </article>
+          <article>
+            <h3>Map &amp; Distribution</h3>
+            <p>Review wafer maps, parametric distributions, zone trends, limits, and by-site behavior for fast spatial and statistical verification.</p>
+          </article>
+          <article>
+            <h3>Correlation &amp; Pattern</h3>
+            <p>Identify related tests, high-correlation candidates, upstream behavior, and repeated engineering patterns.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section combo-section">
+      <div class="shell">
+        <div class="section-heading centered reveal">
+          <p class="eyebrow">Detailed Evidence</p>
+          <h2>Explore the Detailed Engineering Evidence</h2>
+          <p>
+            Open the detailed analysis view to inspect fail patterns, parametric wafer behavior, center-to-edge trends, cumulative distributions, specification limits, and site variation.
+          </p>
+        </div>
+
+        <figure class="screenshot-figure wide secondary-shot reveal">
+          <button class="screenshot-button" type="button" data-lightbox-src="assets/screenshots/engineering-combo-plot.png" data-lightbox-alt="MySTDF engineering combo plot showing wafer maps, zone trend, cumulative distribution, and by-site analysis.">
+            <picture>
+              <source srcset="assets/screenshots/engineering-combo-plot.webp" type="image/webp">
+              <img src="assets/screenshots/engineering-combo-plot.png" width="2172" height="724" alt="MySTDF engineering combo plot showing wafer maps, zone trend, cumulative distribution, and by-site analysis." loading="lazy" decoding="async">
+            </picture>
+            <span class="sr-only">Open detailed engineering combo plot screenshot</span>
+          </button>
+          <figcaption>Synchronized visual analysis helps engineers connect spatial patterns, distributions, specification limits, and site behavior.</figcaption>
+        </figure>
+
+        <div class="label-row reveal" aria-label="Detailed engineering analysis views">
           <span>Fail Wafer Map</span>
           <span>Parametric Wafer Map</span>
           <span>Zone and Edge Trend</span>
@@ -217,7 +303,7 @@
     <section class="section project-manager" id="project-manager">
       <div class="shell">
         <div class="section-heading centered reveal">
-          <p class="eyebrow">Project Yield Management</p>
+          <p class="eyebrow">Project-Level Visibility</p>
           <h2>Project-Level Yield and Risk Visibility</h2>
           <p>
             Review lots, wafers, yield, hardware-bin loss, first-fail behavior, TSR results, and project trends before opening detailed per-file analysis.
@@ -225,14 +311,14 @@
         </div>
 
         <figure class="screenshot-figure wide reveal">
-          <button class="screenshot-button" type="button" data-lightbox-src="assets/screenshots/project-yield-manager.png" data-lightbox-alt="MySTDF Project Yield Manager with synthetic project data, yield summary, first-fail table, TSR table, and trend chart">
+          <button class="screenshot-button" type="button" data-lightbox-src="assets/screenshots/project-yield-manager.png" data-lightbox-alt="MySTDF Project and Yield Manager showing multi-wafer yield, hardware bins, first fail, TSR, and project trends.">
             <picture>
               <source srcset="assets/screenshots/project-yield-manager.webp" type="image/webp">
-              <img src="assets/screenshots/project-yield-manager.png" alt="MySTDF Project and Yield Manager showing synthetic multi-wafer file list, yield percentages, hardware-bin summary, first-fail analysis, TSR table, trend chart, and project status" loading="lazy" decoding="async">
+              <img src="assets/screenshots/project-yield-manager.png" width="1919" height="1032" alt="MySTDF Project and Yield Manager showing multi-wafer yield, hardware bins, first fail, TSR, and project trends." loading="lazy" decoding="async">
             </picture>
             <span class="sr-only">Open project yield manager screenshot</span>
           </button>
-          <figcaption>The project catalog provides fast navigation and summary intelligence while detailed results remain available in per-file databases.</figcaption>
+          <figcaption>The project catalog provides fast navigation and summary intelligence while detailed test results remain available in per-file databases.</figcaption>
         </figure>
 
         <div class="feature-grid reveal">
@@ -243,17 +329,209 @@
           <article><b>Top-risk test identification</b></article>
           <article><b>Project catalog status</b></article>
           <article><b>Fast drill-down to detailed TSR analysis</b></article>
+          <article><b>Multi-database project support</b></article>
         </div>
       </div>
     </section>
 
-    <section class="section section-dark" id="architecture">
+    <section class="section ai-decision" id="ai-decision-demo">
+      <div class="shell">
+        <div class="section-heading centered reveal">
+          <p class="eyebrow">AI Decision Summary</p>
+          <h2>From Project Data to Decision-Ready Engineering Insight</h2>
+          <p>
+            MySTDF combines project yield, first-fail behavior, hardware-bin loss, ranked risk items, and engineering evidence into one decision-oriented summary. AI assists by organizing the evidence and prioritizing candidates while engineers retain control of the final conclusion.
+          </p>
+        </div>
+
+        <div class="ai-dashboard reveal" aria-label="Illustrative AI-assisted decision summary dashboard using synthetic demo data">
+          <div class="dashboard-title-row">
+            <div>
+              <p class="dashboard-kicker">MySTDF Decision Workspace</p>
+              <h3>AI-Assisted Project Summary</h3>
+            </div>
+            <span class="demo-badge">Demo Data</span>
+          </div>
+
+          <div class="kpi-grid" aria-label="Synthetic project KPI summary">
+            <article class="kpi-card"><span>Overall Yield</span><strong>82.9%</strong><em>Stable demo level</em></article>
+            <article class="kpi-card"><span>Total Samples</span><strong>10,993</strong><em>Demo devices</em></article>
+            <article class="kpi-card"><span>First Fail Items</span><strong>9</strong><em>Ranked candidates</em></article>
+            <article class="kpi-card"><span>Checked Scope</span><strong>3</strong><em>Lots / groups</em></article>
+            <article class="kpi-card"><span>HB Count</span><strong>11</strong><em>Hardware bins</em></article>
+          </div>
+
+          <div class="decision-grid decision-grid-main">
+            <article class="dashboard-panel chart-panel">
+              <div class="panel-heading">
+                <h4>Yield Trend and First-Fail Distribution</h4>
+                <span>8 demo wafers</span>
+              </div>
+              <svg class="decision-chart" viewBox="0 0 760 330" role="img" aria-label="Illustrative yield trend line and stacked first-fail distribution bars for demo wafers">
+                <g class="decision-chart-grid">
+                  <line x1="58" y1="48" x2="720" y2="48"/>
+                  <line x1="58" y1="108" x2="720" y2="108"/>
+                  <line x1="58" y1="168" x2="720" y2="168"/>
+                  <line x1="58" y1="228" x2="720" y2="228"/>
+                  <line x1="58" y1="276" x2="720" y2="276"/>
+                </g>
+                <g class="axis-labels">
+                  <text x="22" y="52">90%</text>
+                  <text x="22" y="112">86%</text>
+                  <text x="22" y="172">82%</text>
+                  <text x="22" y="232">78%</text>
+                </g>
+                <g class="stacked-bars" aria-hidden="true">
+                  <rect class="bar-red" x="88" y="203" width="34" height="73"/><rect class="bar-orange" x="88" y="179" width="34" height="24"/><rect class="bar-blue" x="88" y="164" width="34" height="15"/>
+                  <rect class="bar-red" x="170" y="214" width="34" height="62"/><rect class="bar-orange" x="170" y="190" width="34" height="24"/><rect class="bar-blue" x="170" y="176" width="34" height="14"/>
+                  <rect class="bar-red" x="252" y="225" width="34" height="51"/><rect class="bar-orange" x="252" y="202" width="34" height="23"/><rect class="bar-blue" x="252" y="187" width="34" height="15"/>
+                  <rect class="bar-red" x="334" y="229" width="34" height="47"/><rect class="bar-orange" x="334" y="207" width="34" height="22"/><rect class="bar-blue" x="334" y="192" width="34" height="15"/>
+                  <rect class="bar-red" x="416" y="231" width="34" height="45"/><rect class="bar-orange" x="416" y="211" width="34" height="20"/><rect class="bar-blue" x="416" y="196" width="34" height="15"/>
+                  <rect class="bar-red" x="498" y="233" width="34" height="43"/><rect class="bar-orange" x="498" y="214" width="34" height="19"/><rect class="bar-blue" x="498" y="200" width="34" height="14"/>
+                  <rect class="bar-red" x="580" y="235" width="34" height="41"/><rect class="bar-orange" x="580" y="218" width="34" height="17"/><rect class="bar-blue" x="580" y="205" width="34" height="13"/>
+                  <rect class="bar-red" x="662" y="238" width="34" height="38"/><rect class="bar-orange" x="662" y="222" width="34" height="16"/><rect class="bar-blue" x="662" y="210" width="34" height="12"/>
+                </g>
+                <polyline class="yield-line" points="105,205 187,212 269,190 351,176 433,169 515,166 597,164 679,162"/>
+                <g class="yield-points" aria-hidden="true">
+                  <circle cx="105" cy="205" r="5"/><circle cx="187" cy="212" r="5"/><circle cx="269" cy="190" r="5"/><circle cx="351" cy="176" r="5"/>
+                  <circle cx="433" cy="169" r="5"/><circle cx="515" cy="166" r="5"/><circle cx="597" cy="164" r="5"/><circle cx="679" cy="162" r="5"/>
+                </g>
+                <g class="wafer-labels">
+                  <text x="105" y="308">DEMO-W01</text><text x="187" y="308">DEMO-W02</text><text x="269" y="308">DEMO-W03</text><text x="351" y="308">DEMO-W04</text>
+                  <text x="433" y="308">DEMO-W05</text><text x="515" y="308">DEMO-W06</text><text x="597" y="308">DEMO-W07</text><text x="679" y="308">DEMO-W08</text>
+                </g>
+              </svg>
+              <p class="panel-caption">Yield trend and first-fail distribution help engineers identify unstable wafers and dominant loss contributors.</p>
+            </article>
+
+            <div class="decision-side">
+              <article class="dashboard-panel risk-panel">
+                <div class="panel-heading">
+                  <h4>Top Risk Items</h4>
+                  <span>Ranked risk</span>
+                </div>
+                <div class="table-scroll">
+                  <table class="decision-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Rank</th>
+                        <th scope="col">First Fail</th>
+                        <th scope="col">HB</th>
+                        <th scope="col">Test</th>
+                        <th scope="col">FF %</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">1</th><td>FF_001</td><td>HB187</td><td>DEMO_SUPPLY_CURRENT</td><td><span class="risk-badge risk-high">High 3.58%</span></td></tr>
+                      <tr><th scope="row">2</th><td>FF_002</td><td>HB156</td><td>DEMO_OUTPUT_LEVEL</td><td><span class="risk-badge risk-medium">Medium 3.16%</span></td></tr>
+                      <tr><th scope="row">3</th><td>FF_003</td><td>HB156</td><td>DEMO_CONTINUITY_POS</td><td><span class="risk-badge risk-medium">Medium 2.58%</span></td></tr>
+                      <tr><th scope="row">4</th><td>FF_004</td><td>HB42</td><td>DEMO_ADC_LINEARITY</td><td><span class="risk-badge risk-low">Lower 0.67%</span></td></tr>
+                      <tr><th scope="row">5</th><td>FF_005</td><td>HB11</td><td>DEMO_RF_GAIN</td><td><span class="risk-badge risk-low">Lower 0.60%</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+
+              <article class="dashboard-panel insight-panel">
+                <div class="panel-heading">
+                  <h4>Key Insight</h4>
+                  <span>Illustrative AI-Assisted Summary</span>
+                </div>
+                <ul>
+                  <li>Yield recovered after an initial dip and is stable around 82-90%.</li>
+                  <li>Nine first-fail items were detected; the top three contribute most of the observed loss.</li>
+                  <li>Prioritize the highest-risk tests and verify their wafer, site, and hardware-bin evidence.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div class="decision-grid decision-grid-tables">
+            <article class="dashboard-panel">
+              <div class="panel-heading">
+                <h4>Wafer Performance Snapshot</h4>
+                <span>Heatmap-style demo values</span>
+              </div>
+              <div class="table-scroll">
+                <table class="decision-table heatmap-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Wafer</th>
+                      <th scope="col">Yield %</th>
+                      <th scope="col">HB156</th>
+                      <th scope="col">HB187</th>
+                      <th scope="col">HB10</th>
+                      <th scope="col">HB42</th>
+                      <th scope="col">HB140</th>
+                      <th scope="col">Weighted Avg.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">DEMO-W01</th><td>78.1%</td><td class="heat-high">High 3.9</td><td class="heat-high">High 4.1</td><td class="heat-mid">Mod 2.7</td><td class="heat-low">Low 0.6</td><td class="heat-mid">Mod 1.8</td><td>2.62</td></tr>
+                    <tr><th scope="row">DEMO-W02</th><td>79.4%</td><td class="heat-mid">Mod 2.8</td><td class="heat-high">High 3.4</td><td class="heat-mid">Mod 2.1</td><td class="heat-low">Low 0.5</td><td class="heat-mid">Mod 1.5</td><td>2.06</td></tr>
+                    <tr><th scope="row">DEMO-W03</th><td>82.0%</td><td class="heat-mid">Mod 2.2</td><td class="heat-mid">Mod 2.4</td><td class="heat-low">Low 1.0</td><td class="heat-low">Low 0.4</td><td class="heat-low">Low 0.9</td><td>1.38</td></tr>
+                    <tr><th scope="row">DEMO-W04</th><td>83.1%</td><td class="heat-low">Low 1.4</td><td class="heat-mid">Mod 1.9</td><td class="heat-low">Low 0.8</td><td class="heat-low">Low 0.3</td><td class="heat-low">Low 0.7</td><td>1.02</td></tr>
+                    <tr><th scope="row">DEMO-W05</th><td>84.0%</td><td class="heat-low">Low 1.2</td><td class="heat-mid">Mod 1.6</td><td class="heat-low">Low 0.7</td><td class="heat-low">Low 0.2</td><td class="heat-low">Low 0.6</td><td>0.86</td></tr>
+                    <tr><th scope="row">DEMO-W06</th><td>84.5%</td><td class="heat-low">Low 1.1</td><td class="heat-low">Low 1.3</td><td class="heat-low">Low 0.6</td><td class="heat-low">Low 0.2</td><td class="heat-low">Low 0.5</td><td>0.74</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="dashboard-panel">
+              <div class="panel-heading">
+                <h4>First-Fail Detail</h4>
+                <span>Short public demo table</span>
+              </div>
+              <div class="table-scroll">
+                <table class="decision-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">First Fail</th>
+                      <th scope="col">HB</th>
+                      <th scope="col">Test</th>
+                      <th scope="col">FF %</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">FF_001</th><td>HB187</td><td>DEMO_SUPPLY_CURRENT</td><td>3.58%</td></tr>
+                    <tr><th scope="row">FF_002</th><td>HB156</td><td>DEMO_OUTPUT_LEVEL</td><td>3.16%</td></tr>
+                    <tr><th scope="row">FF_003</th><td>HB156</td><td>DEMO_CONTINUITY_POS</td><td>2.58%</td></tr>
+                    <tr><th scope="row">FF_004</th><td>HB42</td><td>DEMO_ADC_LINEARITY</td><td>0.67%</td></tr>
+                    <tr><th scope="row">FF_005</th><td>HB11</td><td>DEMO_RF_GAIN</td><td>0.60%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <div class="decision-flow" aria-label="Engineering decision flow">
+            <article><span>Issue Detection</span><p>Yield, first fail, and AI grouping</p></article>
+            <i aria-hidden="true">-></i>
+            <article><span>Root-Cause Candidate</span><p>First-fail, hardware-bin, correlation, and pattern analysis</p></article>
+            <i aria-hidden="true">-></i>
+            <article><span>Evidence</span><p>Wafer maps, site behavior, distribution, and HB heatmap</p></article>
+            <i aria-hidden="true">-></i>
+            <article><span>Recommended Action</span><p>Focused verification and next engineering steps</p></article>
+          </div>
+
+          <div class="decision-conclusion">
+            <strong>Focus -> Prioritize -> Improve</strong>
+            <p>Data-driven decision support for higher yield and faster time to resolution.</p>
+          </div>
+
+          <p class="demo-disclaimer">This public demo uses synthetic data to illustrate the MySTDF decision workflow.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="ai-reports">
       <div class="shell">
         <div class="section-heading centered reveal">
           <p class="eyebrow">Engineering Intelligence</p>
           <h2>From Engineering Evidence to Root-Cause Candidates</h2>
           <p>
-            AI assists the investigation by organizing evidence and ranking candidates. Engineers retain visibility into the data, logic, and final decision.
+            AI assists the investigation by organizing evidence, detecting patterns, and ranking root-cause candidates. Engineers retain visibility into the data, logic, and final decision.
           </p>
         </div>
 
@@ -264,45 +542,53 @@
             <h3>Correlation and Pattern Detection</h3>
             <ul>
               <li>Wafer, site, bin, and parametric verification</li>
-              <li>Distribution shift and outlier checks</li>
-              <li>Spatial pattern and edge behavior review</li>
+              <li>Upstream evidence ranking</li>
+              <li>Repeated pattern and outlier review</li>
             </ul>
           </article>
           <article class="layer-card reveal">
             <span class="layer-number">02</span>
-            <p class="layer-label">Ranking</p>
+            <p class="layer-label">Confidence</p>
             <h3>Root-Cause Candidate Confidence</h3>
             <ul>
-              <li>Upstream evidence ranking</li>
               <li>Candidate confidence scoring</li>
-              <li>Traceable supporting checks</li>
+              <li>Supporting evidence for each candidate</li>
+              <li>Traceable engineering assumptions</li>
             </ul>
           </article>
           <article class="layer-card reveal">
             <span class="layer-number">03</span>
-            <p class="layer-label">Action</p>
+            <p class="layer-label">Decision Support</p>
             <h3>Recommended Next Checks</h3>
             <ul>
-              <li>Engineer-controlled decision making</li>
-              <li>Focused follow-up experiments</li>
-              <li>Clear paths into automated reporting</li>
+              <li>Recommended next check</li>
+              <li>Engineer-controlled final decisions</li>
+              <li>Focused paths into automated reporting</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section report-section" id="report">
+    <section class="section report-section" id="auto-report">
       <div class="shell report-layout">
         <div class="section-heading reveal">
           <p class="eyebrow">Auto Report</p>
           <h2>Decision-Ready Output, Not Just Exported Charts</h2>
           <p>
-            The report structure follows the way engineers communicate a problem: issue, root cause, evidence, and action.
+            The report structure follows the way engineers communicate a problem: issue, root-cause candidate, supporting evidence, confidence, and recommended action.
           </p>
-          <div class="report-steps">
-            <span>Issue</span><i aria-hidden="true">&rarr;</i><span>Root Cause</span><i aria-hidden="true">&rarr;</i><span>Evidence</span><i aria-hidden="true">&rarr;</i><span>Action</span>
+          <div class="report-steps" aria-label="Auto report flow">
+            <span>Issue</span><i aria-hidden="true">-></i><span>Root Cause</span><i aria-hidden="true">-></i><span>Evidence</span><i aria-hidden="true">-></i><span>Action</span>
           </div>
+          <ul class="report-list">
+            <li>Issue summary</li>
+            <li>Root-cause candidate and why</li>
+            <li>Supporting evidence</li>
+            <li>Confidence</li>
+            <li>Recommended action</li>
+            <li>Excel or presentation-ready output</li>
+          </ul>
         </div>
 
         <div class="report-mockup reveal" aria-label="Automated report preview">
@@ -313,7 +599,7 @@
           <div class="paper-metrics">
             <article><small>Yield</small><b>92.8%</b></article>
             <article><small>Top Fail</small><b>HB 103</b></article>
-            <article><small>AI Risk</small><b>High</b></article>
+            <article><small>Risk</small><b>High</b></article>
             <article><small>Confidence</small><b>0.86</b></article>
           </div>
           <div class="paper-content">
@@ -322,7 +608,7 @@
               <p>Yield loss is concentrated on one site with a repeated edge-ring wafer signature.</p>
             </section>
             <section>
-              <h3>Root Cause and Why</h3>
+              <h3>Root-Cause Candidate</h3>
               <p>Primary candidate: site-dependent contact or hardware path instability.</p>
             </section>
             <section>
@@ -344,17 +630,20 @@
     <section class="section learning" id="learning">
       <div class="shell">
         <div class="section-heading centered reveal">
-          <p class="eyebrow">Adaptive Learning</p>
+          <p class="eyebrow">Adaptive Learning Engine</p>
           <h2>User-Driven Intelligence Without Constant Retraining</h2>
           <p>
-            Engineering knowledge can be added through role mapping, flexible keyword matching, persistent knowledge configuration, reusable engineering rules, and automatic refresh of future analysis.
+            Engineering teams can keep classification and investigation logic current through durable configuration instead of rebuilding a large model for every mapping update.
           </p>
         </div>
 
         <div class="learning-features reveal">
-          <article><b>Role Mapping</b><p>User-defined classification for continuity, supply, scan, analog, IDDQ, and other test families.</p></article>
-          <article><b>Flexible Keywords</b><p>Case-insensitive rules can evolve as new products, tests, and naming styles appear.</p></article>
-          <article><b>Reusable Rules</b><p>Persistent configuration keeps engineering context available across future projects and reports.</p></article>
+          <article><b>User-defined role mapping</b><p>Map continuity, supply, scan, analog, IDDQ, RF, and custom test families to engineering roles.</p></article>
+          <article><b>Flexible keyword matching</b><p>Case-insensitive matching can evolve as naming styles, test programs, and product families change.</p></article>
+          <article><b>Persistent knowledge configuration</b><p>Reusable rules remain available for future analyses and automatically refresh new results.</p></article>
+          <article><b>Reusable engineering rules</b><p>Capture site, bin, wafer, parametric, and correlation behavior in repeatable investigation logic.</p></article>
+          <article><b>Automatic refresh</b><p>Future analyses can reflect updated mappings without manual report rewrites.</p></article>
+          <article><b>No constant retraining</b><p>Teams can update mappings and rules without rebuilding a model for each change.</p></article>
         </div>
       </div>
     </section>
@@ -362,12 +651,12 @@
     <section class="section download" id="download">
       <div class="shell download-card reveal">
         <div>
-          <p class="eyebrow">Download</p>
+          <p class="eyebrow">Latest Release</p>
           <h2>Download the Latest MySTDF Release</h2>
           <p>
             Convert STDF files locally, generate structured analysis outputs, and explore the MySTDF engineering workflow without building custom scripts.
           </p>
-          <p class="download-note">Portable Windows package 繚 No Python installation required</p>
+          <p class="download-note">Portable Windows package | No Python installation required</p>
         </div>
         <div class="download-actions">
           <a class="button button-primary" href="https://github.com/yrwuang/MySTDF_Tools/releases/latest" target="_blank" rel="noopener">Download Latest Release</a>
@@ -379,8 +668,8 @@
     <section class="section contact" id="contact">
       <div class="shell contact-card reveal">
         <div>
-          <p class="eyebrow">Start a Discussion</p>
-          <h2>Bring your STDF analysis use case.</h2>
+          <p class="eyebrow">Contact</p>
+          <h2>Discuss a MySTDF use case.</h2>
           <p>Product inquiries, technical discussions, collaboration, and MySTDF demonstration requests.</p>
         </div>
         <div class="contact-actions">
