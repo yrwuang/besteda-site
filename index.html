@@ -525,6 +525,90 @@
       </div>
     </section>
 
+    <section class="section root-cause-evidence" id="root-cause-evidence">
+      <div class="shell">
+        <div class="section-heading centered reveal">
+          <p class="eyebrow">AI Root-Cause Evidence</p>
+          <h2>From Correlation to Root-Cause Evidence</h2>
+          <p>
+            MySTDF ranks upstream candidates using correlation, separation, lift, test role, and multi-view verification. Engineers can compare statistical relationships, distribution behavior, and supporting evidence before selecting the most likely root-cause candidate.
+          </p>
+          <p>
+            AI organizes and ranks the evidence. Engineers review the relationships, verify the supporting plots, and retain control of the final conclusion.
+          </p>
+        </div>
+
+        <div class="evidence-metric-strip reveal" aria-label="Illustrative evidence metrics">
+          <span>Illustrative Metrics</span>
+          <article><b>0.92</b><small>Top Correlation</small></article>
+          <article><b>8.4</b><small>Separation</small></article>
+          <article><b>9.6x</b><small>Lift</small></article>
+          <article><b>3</b><small>Ranked Candidates</small></article>
+        </div>
+
+        <figure class="screenshot-figure wide evidence-shot reveal">
+          <button class="screenshot-button" type="button" data-lightbox-src="assets/screenshots/ai-root-cause-evidence.png" data-lightbox-alt="Annotated MySTDF root-cause evidence view showing an AI-assisted summary, ranked upstream candidates, correlation plots, probability plots, and recommended next checks.">
+            <picture>
+              <source srcset="assets/screenshots/ai-root-cause-evidence.webp" type="image/webp">
+              <img src="assets/screenshots/ai-root-cause-evidence.png" width="1600" height="835" alt="Annotated MySTDF root-cause evidence view showing an AI-assisted summary, ranked upstream candidates, correlation plots, probability plots, and recommended next checks." loading="lazy" decoding="async">
+            </picture>
+            <span class="sr-only">Open root-cause evidence screenshot</span>
+          </button>
+          <figcaption>MySTDF connects ranked correlation evidence with distribution behavior, test roles, and multi-view verification to support a traceable engineering decision.</figcaption>
+        </figure>
+
+        <div class="evidence-card-grid reveal">
+          <article class="evidence-card evidence-red">
+            <span class="stage-label">Summary</span>
+            <h3>AI Root-Cause Summary</h3>
+            <p>Summarize the target failure, statistical evidence, abnormal tail behavior, candidate type, investigation scope, and recommended next check.</p>
+            <ul>
+              <li>Target failure summary</li>
+              <li>Outlier and tail evidence</li>
+              <li>Candidate type and role</li>
+              <li>Recommended next step</li>
+            </ul>
+          </article>
+          <article class="evidence-card evidence-purple">
+            <span class="stage-label">Ranking</span>
+            <h3>Upstream Evidence Ranking</h3>
+            <p>Rank upstream tests using correlation, separation, lift, role, and test type so engineers can focus on the strongest root-cause candidates first.</p>
+            <ul>
+              <li>Correlation strength</li>
+              <li>Distribution separation</li>
+              <li>Lift score</li>
+              <li>Device / program / monitor role</li>
+            </ul>
+          </article>
+          <article class="evidence-card evidence-blue">
+            <span class="stage-label">Verification</span>
+            <h3>Multi-View Verification</h3>
+            <p>Verify each candidate using correlation plots, normalized probability plots, distribution shape, specification behavior, and consistency across multiple perspectives.</p>
+            <ul>
+              <li>Relationship strength</li>
+              <li>Tail and pattern behavior</li>
+              <li>Specification-limit behavior</li>
+              <li>Cross-view consistency</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="evidence-flow reveal" aria-label="Root-cause evidence decision flow">
+          <article><span>Target Failure</span></article>
+          <i aria-hidden="true">-></i>
+          <article><span>Upstream Ranking</span></article>
+          <i aria-hidden="true">-></i>
+          <article><span>Multi-View Evidence</span></article>
+          <i aria-hidden="true">-></i>
+          <article><span>Root-Cause Candidate</span></article>
+          <i aria-hidden="true">-></i>
+          <article><span>Recommended Next Check</span></article>
+        </div>
+
+        <p class="public-demo-note reveal">This public demo uses synthetic and anonymized data to illustrate the MySTDF evidence-ranking workflow.</p>
+      </div>
+    </section>
+
     <section class="section section-dark" id="ai-reports">
       <div class="shell">
         <div class="section-heading centered reveal">
