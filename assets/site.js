@@ -20,7 +20,7 @@
     if (menuLabel) menuLabel.textContent = open ? 'Close menu' : 'Open menu';
   });
 
-  menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  header?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 
   document.querySelectorAll('[data-year]').forEach(el => {
     el.textContent = new Date().getFullYear();

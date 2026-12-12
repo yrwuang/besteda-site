@@ -1,0 +1,233 @@
+.section.ai-decision{
+  --pad:clamp(16px,2.2vw,30px);
+  padding:var(--pad) 0 clamp(32px,4vw,62px);
+  color:#fff;
+  background:linear-gradient(165deg,#07131f,#102a39);
+  scroll-margin-top:var(--header-height);
+}
+/* The previous Project Yield link still lands on the merged summary. */
+#project-manager{scroll-margin-top:calc(var(--header-height) + var(--pad))}
+.ai-decision .section-heading{max-width:none;margin-bottom:clamp(16px,2vw,24px)}
+.ai-decision .section-heading h2{font-size:clamp(26px,3.3vw,42px);letter-spacing:-.03em;text-wrap:balance}
+.ai-decision .section-heading p{
+  color:#c4d5dd;
+  margin-top:8px;
+  font-size:clamp(15px,1.5vw,18px);
+  line-height:1.4;
+  text-wrap:balance;
+}
+.ai-dashboard{
+  --rule:#d9e4e8;
+  --green-ink:#09654f;
+  --quiet:#496374;
+  --heading:#122e42;
+  --gap:clamp(14px,2.1vw,25px);
+  color:var(--heading);
+  background:#fff;
+  border-radius:10px;
+  padding:var(--gap);
+  font-size:15px;
+  line-height:1.45;
+  font-variant-numeric:tabular-nums;
+}
+.ai-dashboard [hidden]{display:none}
+.ai-dashboard :is(h3,h4,p,dd){margin:0}
+.ai-dashboard :is(h3,h4){line-height:1.25;letter-spacing:-.02em}
+.ai-dashboard h3{font-size:clamp(18px,1.7vw,21px)}
+.ai-dashboard h4{font-size:16px;margin:0 0 12px}
+.project-scope,.project-heading{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin:0 0 12px;
+}
+.project-scope h3{font-size:clamp(20px,2vw,25px)}
+.project-demo{
+  padding:4px 10px;
+  color:var(--green-ink);
+  background:#e3f7ee;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:650;
+}
+.project-stats{
+  display:grid;
+  grid-template-columns:1.2fr 1.1fr .85fr .85fr 1fr;
+  padding:13px 0;
+  background:#f2f7f8;
+  border-radius:8px;
+  margin:0 0 var(--gap);
+}
+.project-stats div{padding:0 clamp(8px,2vw,26px)}
+.project-stats div+div{border-left:1px solid #d6e1e6}
+.project-stats dt{font-size:14px;font-weight:550;color:var(--quiet)}
+.project-stats dd{font-size:clamp(23px,2.4vw,32px);font-weight:700;line-height:1.2}
+.project-stats div:first-child dd{color:var(--green-ink)}
+.project-overview,.project-breakdown{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--gap);
+}
+.project-lots,.project-trend,.project-breakdown>div{min-width:0}
+.ai-dashboard table{width:100%;border-collapse:collapse;font-size:15px}
+.ai-dashboard th,.ai-dashboard td{
+  text-align:right;
+  padding:9px 10px;
+  border-bottom:1px solid var(--rule);
+  white-space:nowrap;
+}
+.ai-dashboard th:first-child{text-align:left}
+.ai-dashboard thead th{font-size:13px;color:var(--quiet);background:#f3f7f9;font-weight:650}
+.ai-dashboard button{
+  cursor:pointer;
+  font:inherit;
+  font-weight:700;
+  color:var(--green-ink);
+  background:transparent;
+  padding:0;
+  border:0;
+  border-radius:4px;
+}
+.ai-dashboard .lots-reset{
+  font-size:13px;
+  border:1px solid #abd6c7;
+  padding:4px 11px;
+}
+.ai-dashboard .lots-reset:is(:hover,[aria-pressed=true]){background:#e2f5ed}
+.lot-table tr[data-lot]{cursor:pointer}
+.lot-table tbody tr:hover{background:#f3faf7}
+.lot-table tbody tr:has([aria-pressed=true]){
+  background:#e4f6ef;
+  box-shadow:inset 3px 0 var(--green-ink);
+}
+.ai-dashboard .lot-table tbody th{padding-block:0}
+.ai-dashboard .lot-table thead th:nth-child(2){text-align:left}
+.lot-table button{min-height:44px;display:inline-flex;align-items:center;gap:7px}
+.lot-table button::before{
+  content:"";
+  width:12px;
+  height:12px;
+  border:1.5px solid #709488;
+  border-radius:50%;
+}
+.lot-table button[aria-pressed=true]::before{background:var(--green-ink);box-shadow:inset 0 0 0 2px white}
+.yield-value,.fail-count{display:flex;align-items:center;gap:10px}
+.yield-value{justify-content:flex-end}
+.fail-count{display:grid;grid-template-columns:1fr 3ch;text-align:right}
+.yield-value i,.fail-count i{
+  display:block;
+  flex:1;
+  height:7px;
+  background:linear-gradient(to right,var(--fill,#15876b) var(--share),#e5edef var(--share));
+  border-radius:8px;
+}
+.low-yield .yield-value{--fill:#c26729;color:#974514}
+.fail-count i{--fill:#287fb1}
+.ai-dashboard .lot-table td:nth-child(2){width:36%}
+.ai-dashboard .fail-table td:nth-child(3){width:37%}
+.ai-dashboard .project-hint{color:var(--quiet);font-size:14px;margin-top:10px}
+.project-plot{margin-top:12px}
+.project-plot svg{display:block;width:100%;font-size:13px;fill:#425b6b}
+.project-plot .yield-label{paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}
+.project-insight{
+  grid-column:1/-1;
+  display:flex;
+  gap:10px;
+  padding:14px 16px;
+  border-left:3px solid #14916c;
+  background:#eaf8f3;
+  border-radius:0 7px 7px 0;
+}
+.project-insight svg{color:var(--green-ink);flex-shrink:0}
+.project-insight h3{color:var(--green-ink);font-size:17px;margin-bottom:4px}
+.project-insight p{font-size:16px}
+#lot-details{margin-top:var(--gap)}
+#lot-details .project-heading{border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:16px}
+.scope-size{color:var(--quiet);font-size:14px}
+.wafer-table td[style]{background:rgba(227,133,55,var(--heat))}
+.project-tools{margin-top:var(--gap);border-top:1px solid var(--rule);padding-top:14px}
+.project-tools summary{font-weight:650;cursor:pointer;color:var(--green-ink)}
+.project-tools p{margin-top:8px;color:var(--quiet);max-width:82ch}
+.project-exports{
+  margin-top:var(--gap);
+  padding-top:var(--gap);
+  border-top:1px solid var(--rule);
+}
+.project-exports,#reports-export{scroll-margin-top:calc(var(--header-height) + clamp(48px,16svh,140px))}
+.export-options{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  margin:0;
+  padding:0;
+  list-style:none;
+  background:#f4f8f9;
+  border:1px solid var(--rule);
+  border-radius:8px;
+}
+.export-options li{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  padding:clamp(14px,1.4vw,20px);
+  gap:12px;
+}
+.export-options li+li{border-left:1px solid var(--rule)}
+.export-options svg{padding:6px;border-radius:8px;color:#aa4825;background:#fce9de}
+.export-options li:nth-child(2) svg{color:#06684d;background:#dcf4e8}
+.export-options li:nth-child(3) svg{color:#235f9f;background:#e0edfc}
+.export-options h4{margin:0 0 5px}
+.export-options p{color:#365265;line-height:1.45}
+@media(max-width:970px){
+  .export-options{grid-template-columns:1fr}
+  .export-options li+li{border-left:0;border-top:1px solid var(--rule)}
+  .export-options li{padding:12px 14px}
+  .project-overview,.project-breakdown{grid-template-columns:minmax(0,1fr)}
+  .project-insight{grid-row:2}
+  .project-plot svg{max-height:260px}
+}
+@media(min-width:531px) and (max-width:970px){
+  .ai-dashboard{--gap:12px}
+  .ai-dashboard .lot-table button{min-height:40px}
+  .project-scope,.project-lots .project-heading{margin-bottom:8px}
+  .project-stats{padding-block:9px}
+  .project-insight{padding-block:10px}
+  .project-plot{margin-top:6px}
+  .project-plot svg{font-size:15px;max-height:clamp(152px,22svh,215px)}
+}
+@media(max-width:650px){
+  .project-stats dt{font-size:13px}
+  .project-stats div{padding:0 8px}
+  .project-insight p{font-size:15px}
+  .ai-dashboard table{font-size:14px}
+  .ai-dashboard th,.ai-dashboard td{padding:8px 6px}
+}
+@media(max-width:530px){
+  .export-options li{padding:12px 10px;gap:9px}
+  .export-options svg{width:31px;height:31px;padding:5px}
+  .project-exports .project-heading{row-gap:6px}
+  .ai-decision .shell{width:calc(100% - 18px)}
+  .ai-dashboard{padding:14px 10px}
+  .project-stats{grid-template-columns:repeat(6,1fr);row-gap:10px;padding:10px 0}
+  .project-stats div{grid-column:span 2;text-align:center}
+  .project-stats div:nth-child(-n+2){grid-column:span 3}
+  .project-stats div:nth-child(3){border:0}
+  .project-stats dd{font-size:21px}
+  .project-demo{font-size:12px;padding:4px 8px}
+  .ai-dashboard h3{font-size:17px}
+  .ai-dashboard .lots-reset{padding-inline:8px}
+  .ai-dashboard th,.ai-dashboard td{padding:8px 4px}
+  .ai-dashboard .lot-table td:nth-child(2){width:28%}
+  .ai-dashboard thead th{font-size:12px}
+  .project-insight{padding:12px 10px;gap:6px}
+  .project-insight svg{width:18px;height:19px}
+  .yield-value,.fail-count{gap:6px}
+  .project-plot svg{font-size:12px}
+}
+@media(max-width:375px){
+  .lot-table button::before,.yield-value i{display:none}
+  .ai-dashboard .lot-table thead th:nth-child(2){text-align:right}
+  .ai-dashboard .lot-table td:nth-child(2){width:auto}
+  .lot-table button{text-decoration:underline;text-underline-offset:3px}
+  .ai-dashboard .lots-reset{font-size:12px}
+}

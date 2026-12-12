@@ -3,13 +3,250 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BestEDA | STDF Conversion, Excel Export, Engineering Analytics and AI Root Cause</title>
-  <meta name="description" content="MySTDF converts large STDF files into SQLite databases, engineering-ready Excel workbooks, wafer and yield analytics, AI-assisted root-cause evidence, and automated engineering reports.">
+  <title>BestEDA | Semiconductor Test Data and Engineering Analysis</title>
+  <meta name="description" content="Use BestEDA to rank failed tests, compare wafer maps and test sites, and share the measurements behind a yield investigation.">
   <meta name="theme-color" content="#07131f">
   <link rel="canonical" href="https://besteda.com/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css">
-  <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=351660fc6f">
+  <script defer src="assets/site.js?v=7325356753"></script>
+<style>
+:root { --header-height: 66px; }
+.site-header .header-inner { min-height: var(--header-height); }
+.product-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  max-height: 100vh;
+  max-height: 100svh;
+  background: #fff;
+}
+.hero.product-intro {
+  min-height: 0;
+  padding: calc(var(--header-height) + clamp(4px, 1vh, 12px)) 0 clamp(10px, 1.6vh, 18px);
+}
+.product-intro .product-intro-copy { position: relative; }
+.product-intro h1 {
+  max-width: none;
+  font-size: clamp(26px, min(4.5vw, 5.5vh), 46px);
+  letter-spacing: -.038em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.product-intro .hero-lead {
+  max-width: none;
+  margin: 5px 0 0;
+  color: #cddce0;
+  font-size: clamp(15px, 1.5vw, 18px);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+@media (max-width: 930px) {
+  :root { --header-height: 58px; }
+  .site-header .site-nav { top: var(--header-height); }
+}
+@media (max-height: 440px) {
+  .product-intro .hero-lead { display: none; }
+  .hero.product-intro { padding-block: var(--header-height) 8px; }
+}
+</style>
+<style>
+.section.root-cause-evidence {
+  padding-block: clamp(24px, 4vh, 54px);
+  scroll-margin-top: var(--header-height);
+}
+.ats-review.shell {
+  width: min(1380px, calc(100% - 32px));
+}
+.ats-review .section-heading {
+  max-width: none;
+  margin-bottom: clamp(16px, 2.5vh, 26px);
+}
+.ats-review .eyebrow { margin-bottom: 6px; }
+.ats-review h2 {
+  font-size: clamp(26px, 3.2vw, 42px);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  scroll-margin-top: calc(var(--header-height) + 28px);
+}
+.ats-review .section-heading p:not(.eyebrow) {
+  margin-top: 10px;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.ats-evidence { margin: 0; }
+.ats-flow {
+  display: grid;
+  grid-template-columns: 23fr 52fr 25fr;
+  gap: clamp(16px, 1.6vw, 26px);
+  padding: clamp(16px, 1.75vw, 26px);
+  border-radius: var(--radius);
+  background: #fff;
+  color: #192f40;
+  font-size: clamp(16px, 1.32vw, 19px);
+  line-height: 1.4;
+}
+.ats-flow > * { min-width: 0; }
+.ats-flow h3 {
+  margin: 0 0 16px;
+  font-size: clamp(20px, 1.6vw, 24px);
+  line-height: 1.15;
+  text-align: center;
+  letter-spacing: -.02em;
+}
+.ats-flow p, .ats-flow h4 { margin: 0; }
+.ats-flow img { width: 100%; height: auto; }
+.ats-flow button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.ats-target { text-align: center; }
+.ats-target h4 { color: #146c84; font-size: 1.1em; }
+.ats-probability {
+  position: relative;
+  margin: 16px 50px 26px 10px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.ats-probability span { position: absolute; pointer-events: none; }
+.ats-probability .percentile {
+  left: calc(100% + 5px);
+  top: var(--tick);
+  transform: translateY(-50%);
+}
+.ats-probability .current {
+  top: calc(100% + 5px);
+  left: var(--tick);
+  transform: translateX(-50%);
+}
+.ats-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  margin: 14px 0;
+  font-size: 15px;
+}
+.ats-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ats-legend span::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #247fb5;
+}
+.ats-legend .ats-fail::before { background: #fff; border: 2px solid #c1392c; }
+.ats-target .ats-insight { color: #096e70; font-weight: 650; }
+.ats-candidate + .ats-candidate { margin-top: 18px; }
+.ats-scores {
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  align-items: center;
+  background: #eff6fa;
+  border-radius: 5px;
+  overflow: hidden;
+  font-size: clamp(16px, 1.23vw, 18px);
+  font-variant-numeric: tabular-nums;
+}
+.ats-scores > * { padding: 7px 6px; text-align: center; white-space: nowrap; }
+.ats-scores h4 { background: #126f8c; color: white; font-size: 1.08em; }
+.ats-plots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 8px;
+  text-align: center;
+}
+.ats-plots > div { min-width: 0; }
+.ats-plots strong { display: block; font-size: clamp(16px, 1.29vw, 19px); }
+.ats-plots .ats-axis { font-size: clamp(15px, 1.2vw, 17px); }
+.ats-checks h4 { margin-bottom: 7px; font-size: 1.13em; line-height: 1.18; }
+.ats-summary, .ats-next { padding: 16px; border-radius: 6px; }
+.ats-summary { background: #fff3ea; border-left: 4px solid #e48648; }
+.ats-summary h4 { color: #a74017; }
+.ats-next { margin-top: 16px; background: #edf4ff; border-left: 4px solid #648bc6; }
+.ats-next h4 { color: #295a9e; }
+.ats-next ul { margin: 0; padding-left: 1.1em; }
+.ats-next li + li { margin-top: 5px; }
+.ats-evidence figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  padding-block: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #c6d3df;
+}
+.ats-source { margin-left: auto; }
+.ats-evidence figcaption a {
+  color: #9cf0cb;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ats-method { border-top: 1px solid #375063; }
+.ats-method summary {
+  cursor: pointer;
+  padding: 12px 0;
+  color: #d9e8ef;
+  font-size: 15px;
+  font-weight: 600;
+}
+.ats-method .evidence-card-grid { margin-top: 8px; }
+@media (max-width: 1190px) {
+  .ats-flow { grid-template-columns: minmax(220px, 30%) minmax(0, 1fr); }
+  .ats-checks {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .ats-checks h3 { grid-column: 1 / -1; margin-bottom: 0; }
+  .ats-next { margin-top: 0; }
+  .ats-source { margin-left: 0; }
+}
+@media (max-width: 880px) {
+  .ats-flow { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .ats-target {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+  }
+  .ats-target h3 { grid-column: 1 / -1; margin-bottom: 0; }
+  .ats-target-plot { width: 100%; max-width: 310px; margin-inline: auto; }
+  .ats-legend { flex-direction: column; align-items: flex-start; }
+  .ats-target-note { text-align: left; }
+}
+@media (max-width: 600px) {
+  .ats-review.shell { width: calc(100% - 20px); }
+  .ats-flow { padding: 14px 12px; }
+  .ats-scores { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ats-scores h4 { grid-column: 1 / -1; }
+  .ats-scores span { padding-inline: 1px; white-space: normal; }
+  .ats-scores b { display: block; }
+  .ats-plots, .ats-checks { grid-template-columns: minmax(0, 1fr); }
+  .ats-plots { gap: 18px; margin-top: 12px; }
+  .ats-target { grid-template-columns: minmax(0, 1fr); }
+  .ats-legend { flex-direction: row; margin: 0 0 8px; }
+  .ats-target-note { text-align: center; }
+}
+</style>
+  <link rel="stylesheet" href="assets/ats-workflow.css?v=8549589065">
+  <link rel="stylesheet" href="assets/ats-dashboard.css?v=4d5400e853">
+  <script defer src="assets/ats-dashboard.js"></script>
+  <link rel="stylesheet" href="assets/bin-pareto.css">
+  <script defer src="assets/bin-pareto.js"></script>
+  <link rel="stylesheet" href="assets/ats-cases.css?v=09dc50607e">
+  <script defer src="assets/ats-cases.js?v=85ee149a6f"></script>
+  <link rel="stylesheet" href="assets/project-summary.css">
+  <script defer src="assets/project-summary.js?v=4e60f8b35b"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,735 +267,664 @@
       </button>
 
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-menu>
-        <a href="#stdf-converter">STDF Converter</a>
-        <a href="#stdf-excel">Excel Output</a>
         <a href="#analytics">Analytics</a>
-        <a href="#project-manager">Project Manager</a>
-        <a href="#ai-decision-demo">AI &amp; Reports</a>
-        <a href="#download">Download</a>
-        <a class="nav-cta" href="#contact">Contact</a>
+        <a href="#ai-decision-demo">Project Summary</a>
       </nav>
+
+      <div class="header-actions" role="group" aria-label="Download and contact">
+        <a class="header-download" id="download" href="https://github.com/yrwuang/MySTDF_Tools/releases/latest" target="_blank" rel="noopener"
+           aria-label="Download for Windows and view release notes on GitHub (opens in a new tab)"
+           title="Portable Windows package and release notes on GitHub. No Python installation required.">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+          </svg>
+          <span>Download<span class="download-platform"> for Windows</span></span>
+        </a>
+        <a class="header-contact" id="contact" href="mailto:yrwuang@gmail.com?subject=BestEDA%20Inquiry"
+           aria-label="Contact BestEDA by email" title="Email BestEDA to ask a question or request a demo">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
+            <path d="m3.5 6 8.5 7 8.5-7"/>
+          </svg>
+          Contact
+        </a>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="shell hero-layout">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">MySTDF | STDF Conversion and Engineering Intelligence</p>
-          <h1>Convert STDF at Scale. <span>Analyze with Confidence.</span></h1>
-          <p class="hero-lead">
-            MySTDF converts large STDF and archive files into structured, analysis-ready outputs, connects the converted data to wafer and yield analytics, and assists engineers with root-cause evidence, recommended actions, and automated reports.
-          </p>
-          <p class="hero-support">
-            Efficient local processing connects STDF conversion directly to wafer analysis, yield investigation, site comparison, AI-assisted root-cause analysis, and automated reporting.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="https://github.com/yrwuang/MySTDF_Tools/releases/latest" target="_blank" rel="noopener">Download Latest Release</a>
-            <a class="button button-secondary" href="#stdf-converter">Explore STDF Conversion</a>
-            <a class="button button-secondary" href="mailto:yrwuang@gmail.com?subject=MySTDF%20Use%20Case%20Discussion">Discuss a Use Case</a>
-          </div>
-          <div class="hero-points" aria-label="Product flow">
-            <span>STDF / Archive</span>
-            <span>Transfer Tool</span>
-            <span>SQLite / Excel / PPT</span>
-            <span>Engineering Analytics</span>
-            <span>Project Yield</span>
-            <span>AI Evidence</span>
-            <span>Auto Report</span>
-          </div>
+    <section class="product-overview" id="top" aria-labelledby="product-title">
+      <div class="hero product-intro" id="ats-2026">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="shell product-intro-copy" id="stdf-converter">
+          <h1 id="product-title">From tester data to engineering decisions</h1>
+          <p class="hero-lead">Open STDF files or compressed archives to check yield and trace failures.</p>
         </div>
-
-        <div class="product-visual reveal" aria-label="Illustration of the MySTDF engineering workspace">
-          <div class="visual-topbar">
-            <div class="window-dots"><i></i><i></i><i></i></div>
-            <span>MySTDF Engineering Workspace</span>
-            <b>LOCAL</b>
-          </div>
-          <div class="visual-body">
-            <div class="metric-strip">
-              <article><small>Converted Files</small><strong>128</strong><em>SQLite + Excel</em></article>
-              <article><small>Wafer Yield</small><strong>97.84%</strong><em>Stable</em></article>
-              <article><small>Risk Tests</small><strong>12</strong><em>3 high</em></article>
-            </div>
-
-            <div class="visual-grid">
-              <section class="wafer-card">
-                <div class="card-title"><span>Wafer Pattern</span><small>Z-score evidence</small></div>
-                <div class="wafer" aria-hidden="true">
-                  <div class="wafer-notch"></div>
-                  <span class="hot h1"></span><span class="hot h2"></span><span class="hot h3"></span>
-                  <span class="hot h4"></span><span class="hot h5"></span><span class="hot h6"></span>
+      </div>
+      <figure class="shell workflow-overview" aria-label="From tester output to yield verification">
+        <div class="wf-panel">
+          <div class="wf-diagram">
+            <div class="wf-top">
+              <div class="wf-stage wf-tester">
+                <h3>Test equipment</h3>
+                <img src="assets/ats-flow-tester.png" width="360" height="360" alt="">
+                <p><span class="wf-subline">ATE / Prober / Sorter</span><b>STDF output</b></p>
+              </div>
+              <div class="wf-stage wf-platform">
+                <h3>BestEDA platform</h3>
+                <img src="assets/ats-flow-platform.png" width="360" height="360" alt="">
+                <p><span class="wf-subline">Fast conversion</span><b>Reuse saved data</b></p>
+              </div>
+              <div class="wf-data">
+                <h3>Hot &amp; Cold Data</h3>
+                <div class="wf-pair">
+                  <div class="wf-temperature wf-hot">
+                    <h4>Hot Data</h4>
+                    <p>Bins, yield, fail counts</p>
+                    <b>Rapid triage</b>
+                  </div>
+                  <div class="wf-temperature wf-cold">
+                    <h4>Cold Data</h4>
+                    <p>Values, limits, flags</p>
+                    <b>Detailed analysis</b>
+                  </div>
                 </div>
-              </section>
+              </div>
+              <div class="wf-stage wf-review">
+                <h3>Failure analysis</h3>
+                <img src="assets/ats-flow-review.png" width="360" height="360" alt="">
+                <p><span class="wf-subline">Patterns &amp; correlation</span><b>Ranked candidates</b></p>
+              </div>
+            </div>
 
-              <section class="trend-card">
-                <div class="card-title"><span>Yield Trend</span><small>Lot / wafer</small></div>
-                <svg viewBox="0 0 360 170" role="img" aria-label="Illustrative yield trend">
-                  <defs>
-                    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#20c788" stop-opacity=".42"/>
-                      <stop offset="100%" stop-color="#20c788" stop-opacity="0"/>
-                    </linearGradient>
-                  </defs>
-                  <g class="chart-grid">
-                    <line x1="20" y1="30" x2="340" y2="30"/>
-                    <line x1="20" y1="75" x2="340" y2="75"/>
-                    <line x1="20" y1="120" x2="340" y2="120"/>
-                    <line x1="20" y1="155" x2="340" y2="155"/>
-                  </g>
-                  <path class="area" d="M20,130 C55,120 72,136 105,110 S165,92 200,95 S260,58 340,44 L340,155 L20,155 Z"/>
-                  <path class="line" d="M20,130 C55,120 72,136 105,110 S165,92 200,95 S260,58 340,44"/>
-                  <circle cx="340" cy="44" r="5"/>
-                </svg>
-              </section>
-
-              <section class="cause-card">
-                <div class="card-title"><span>Root-cause candidates</span><small>Ranked evidence</small></div>
-                <ol>
-                  <li><b>Site distribution shift</b><span>High</span></li>
-                  <li><b>Continuity tail behavior</b><span>Medium</span></li>
-                  <li><b>Edge-ring wafer pattern</b><span>Medium</span></li>
-                </ol>
-              </section>
+            <div class="wf-route"><span>Engineering handoff</span></div>
+            <div class="wf-handoff">
+              <div class="wf-brief">
+                <h3>Issue brief</h3>
+                <p>Failure scope, evidence and next check</p>
+              </div>
+              <div class="wf-teams">
+                <div><h3>Design</h3><p>Design checks</p></div>
+                <div><h3>Fab</h3><p>Process review</p></div>
+                <div><h3>Testing</h3><p>Program &amp; trim</p></div>
+              </div>
+              <div class="wf-result">
+                <h3>Apply fix and verify yield</h3>
+                <p>Retest devices and compare bin counts.</p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+        <figcaption>
+          <span><span class="wf-credit-prefix">Adapted from </span>ATS 2026, LBR-8 · © 2026 IEEE</span>
+          <a href="assets/tester-analysis-workflow.png" target="_blank" rel="noopener">View full size ↗</a>
+        </figcaption>
+      </figure>
     </section>
 
-    <section class="section converter" id="stdf-converter">
-      <div class="shell two-column media-left">
-        <figure class="screenshot-figure reveal">
-          <button class="screenshot-button" type="button" data-lightbox-src="assets/screenshots/stdf-transfer-tool.png" data-lightbox-alt="MySTDF Transfer Tool converting an STDF file into database, Excel, and automated report outputs.">
-            <picture>
-              <source srcset="assets/screenshots/stdf-transfer-tool.webp" type="image/webp">
-              <img src="assets/screenshots/stdf-transfer-tool.png" width="1498" height="682" alt="MySTDF Transfer Tool converting an STDF file into database, Excel, and automated report outputs." loading="lazy" decoding="async">
-            </picture>
-            <span class="sr-only">Open STDF Transfer Tool screenshot</span>
-          </button>
-          <figcaption>MySTDF Transfer Tool converts tester output into reusable engineering data and report outputs.</figcaption>
-        </figure>
-
-        <div class="section-heading reveal">
-          <p class="eyebrow">STDF Conversion</p>
-          <h2>Convert STDF Files into Analysis-Ready Outputs</h2>
-          <p>
-            MySTDF starts by converting raw STDF or archive files into structured outputs for downstream engineering analysis. The transfer engine is designed for large production files and uses efficient local processing without loading the complete dataset into memory.
-          </p>
-          <div class="output-strip" aria-label="MySTDF conversion input and outputs">
-            <span><b>Input:</b> STDF / Archive</span>
-            <span><b>Outputs:</b> SQLite DB -> Excel -> PPT Report</span>
-          </div>
-          <ul class="feature-list">
-            <li>STDF and compressed archive input</li>
-            <li>Chunked processing for large files</li>
-            <li>Per-file SQLite database output</li>
-            <li>Optional Excel output</li>
-            <li>Optional automated PPT reporting</li>
-            <li>Local processing without cloud upload</li>
-            <li>Transfer progress and detailed status log</li>
-            <li>Portable Windows deployment</li>
-            <li>No Python installation required for the packaged release</li>
-          </ul>
-          <a class="button button-inline" href="#stdf-excel">View Excel Output</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section excel-section" id="stdf-excel">
+    <section class="section analytics" id="analytics" aria-labelledby="dashboard-title">
       <div class="shell">
-        <div class="section-heading centered reveal">
-          <p class="eyebrow">Engineering-Ready Excel Output</p>
-          <h2>STDF to Excel: Engineering-Ready Data, Not a Raw Dump</h2>
-          <p>
-            MySTDF converts STDF records into an engineering-oriented Excel workbook that combines test-item statistics, device-level metadata, and individual measurement values. Highlighted cells help engineers quickly identify failed or flagged results and trace them back to the corresponding device, site, bin, coordinate, and first-fail information.
-          </p>
-        </div>
-
-        <figure class="screenshot-figure wide excel-shot reveal">
-          <button class="screenshot-button" type="button" data-lightbox-src="assets/screenshots/stdf-to-excel-overview.png" data-lightbox-alt="Annotated MySTDF Excel output showing test statistics, device metadata, measurement values, and highlighted failed or error-flagged results.">
-            <picture>
-              <source srcset="assets/screenshots/stdf-to-excel-overview.webp" type="image/webp">
-              <img src="assets/screenshots/stdf-to-excel-overview.png" width="1600" height="930" alt="Annotated MySTDF Excel output showing test statistics, device metadata, measurement values, and highlighted failed or error-flagged results." loading="lazy" decoding="async">
-            </picture>
-            <span class="sr-only">Open STDF to Excel overview screenshot</span>
-          </button>
-          <figcaption>The MySTDF Excel output combines test statistics, device metadata, and detailed measurement values in one engineering-friendly workbook.</figcaption>
-        </figure>
-
-        <div class="text-card-grid reveal">
-          <article>
-            <h3>Test-Level Statistics</h3>
-            <p>Review limits, fail rate, Cpk, sigma, mean, percentiles, minimum, maximum, and device count for every exported test item.</p>
-          </article>
-          <article>
-            <h3>Device-Level Traceability</h3>
-            <p>Trace every value to its device number, site, hard bin, soft bin, wafer coordinate, first fail, last fail, and pass/fail status.</p>
-          </article>
-          <article>
-            <h3>Fast Failure Localization</h3>
-            <p>Highlighted results allow engineers to move quickly from an abnormal value to the affected test item and device without manually searching the complete workbook.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section pipeline-section">
-      <div class="shell">
-        <div class="section-heading centered reveal">
-          <p class="eyebrow">Conversion Pipeline</p>
-          <h2>Convert Once. Reuse the Data Across Engineering Workflows.</h2>
-          <p>
-            The structured outputs become the reusable data foundation for TSR analysis, wafer maps, site comparison, bin analysis, correlation, project trends, and automated reporting.
-          </p>
-        </div>
-
-        <div class="pipeline reveal" aria-label="MySTDF conversion pipeline">
-          <article><span>01</span><b>STDF / STDF.GZ / Archive</b></article>
-          <i aria-hidden="true">-></i>
-          <article><span>02</span><b>Transfer Engine</b></article>
-          <i aria-hidden="true">-></i>
-          <article><span>03</span><b>SQLite DB / Excel / PPT</b></article>
-          <i aria-hidden="true">-></i>
-          <article><span>04</span><b>Engineering Analytics</b></article>
-          <i aria-hidden="true">-></i>
-          <article><span>05</span><b>AI Root Cause</b></article>
-          <i aria-hidden="true">-></i>
-          <article><span>06</span><b>Engineering Action</b></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section analytics" id="analytics">
-      <div class="shell">
-        <div class="section-heading centered reveal">
+        <div class="section-heading centered">
           <p class="eyebrow">Engineering Analytics</p>
-          <h2>One Test. Multiple Engineering Views.</h2>
-          <p>
-            MySTDF helps engineers understand one test through an integrated workspace that combines fail ranking, wafer map behavior, spatial distribution, zone trends, by-site comparison, and correlation-based pattern review.
-          </p>
+          <h2 id="dashboard-title">BestEDA brings tester results into one dashboard</h2>
+          <p>Select a test to trace the same devices across wafer maps, measurement distributions and test sites.</p>
         </div>
 
-        <figure class="screenshot-figure wide reveal">
-          <button class="screenshot-button" type="button" data-lightbox-src="assets/screenshots/smart-analysis-ui-overview.png" data-lightbox-alt="Annotated MySTDF analysis interface showing fail ranking, wafer maps, distributions, site comparison, and correlation analysis.">
-            <picture>
-              <source srcset="assets/screenshots/smart-analysis-ui-overview.webp" type="image/webp">
-              <img src="assets/screenshots/smart-analysis-ui-overview.png" width="1280" height="597" alt="Annotated MySTDF analysis interface showing fail ranking, wafer maps, distributions, site comparison, and correlation analysis." loading="lazy" decoding="async">
-            </picture>
-            <span class="sr-only">Open Smart Analysis UI overview screenshot</span>
-          </button>
-          <figcaption>The MySTDF analysis UI connects fail ranking, map behavior, distribution patterns, and correlation views in one synchronized engineering workflow.</figcaption>
-        </figure>
-
-        <div class="text-card-grid reveal">
-          <article>
-            <h3>Fail Ranking Table</h3>
-            <p>Automatically prioritize failing items using fail percentage, AI classification, test type, limit behavior, discrete behavior, outlier signatures, and heavy-tail detection.</p>
-          </article>
-          <article>
-            <h3>Map &amp; Distribution</h3>
-            <p>Review wafer maps, parametric distributions, zone trends, limits, and by-site behavior for fast spatial and statistical verification.</p>
-          </article>
-          <article>
-            <h3>Correlation &amp; Pattern</h3>
-            <p>Identify related tests, high-correlation candidates, upstream behavior, and repeated engineering patterns.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section combo-section">
-      <div class="shell">
-        <div class="section-heading centered reveal">
-          <p class="eyebrow">Detailed Evidence</p>
-          <h2>Explore the Detailed Engineering Evidence</h2>
-          <p>
-            Open the detailed analysis view to inspect fail patterns, parametric wafer behavior, center-to-edge trends, cumulative distributions, specification limits, and site variation.
-          </p>
-        </div>
-
-        <figure class="screenshot-figure wide secondary-shot reveal">
-          <button class="screenshot-button" type="button" data-lightbox-src="assets/screenshots/engineering-combo-plot.png" data-lightbox-alt="MySTDF engineering combo plot showing wafer maps, zone trend, cumulative distribution, and by-site analysis.">
-            <picture>
-              <source srcset="assets/screenshots/engineering-combo-plot.webp" type="image/webp">
-              <img src="assets/screenshots/engineering-combo-plot.png" width="2172" height="724" alt="MySTDF engineering combo plot showing wafer maps, zone trend, cumulative distribution, and by-site analysis." loading="lazy" decoding="async">
-            </picture>
-            <span class="sr-only">Open detailed engineering combo plot screenshot</span>
-          </button>
-          <figcaption>Synchronized visual analysis helps engineers connect spatial patterns, distributions, specification limits, and site behavior.</figcaption>
-        </figure>
-
-        <div class="label-row reveal" aria-label="Detailed engineering analysis views">
-          <span>Fail Wafer Map</span>
-          <span>Parametric Wafer Map</span>
-          <span>Zone and Edge Trend</span>
-          <span>Cumulative Distribution</span>
-          <span>By-Site Comparison</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section project-manager" id="project-manager">
-      <div class="shell">
-        <div class="section-heading centered reveal">
-          <p class="eyebrow">Project-Level Visibility</p>
-          <h2>Project-Level Yield and Risk Visibility</h2>
-          <p>
-            Review lots, wafers, yield, hardware-bin loss, first-fail behavior, TSR results, and project trends before opening detailed per-file analysis.
-          </p>
-        </div>
-
-        <figure class="screenshot-figure wide reveal">
-          <button class="screenshot-button" type="button" data-lightbox-src="assets/screenshots/project-yield-manager.png" data-lightbox-alt="MySTDF Project and Yield Manager showing multi-wafer yield, hardware bins, first fail, TSR, and project trends.">
-            <picture>
-              <source srcset="assets/screenshots/project-yield-manager.webp" type="image/webp">
-              <img src="assets/screenshots/project-yield-manager.png" width="1919" height="1032" alt="MySTDF Project and Yield Manager showing multi-wafer yield, hardware bins, first fail, TSR, and project trends." loading="lazy" decoding="async">
-            </picture>
-            <span class="sr-only">Open project yield manager screenshot</span>
-          </button>
-          <figcaption>The project catalog provides fast navigation and summary intelligence while detailed test results remain available in per-file databases.</figcaption>
-        </figure>
-
-        <div class="feature-grid reveal">
-          <article><b>Multi-lot and multi-wafer overview</b></article>
-          <article><b>Yield trend monitoring</b></article>
-          <article><b>Hardware-bin summary</b></article>
-          <article><b>First-fail analysis</b></article>
-          <article><b>Top-risk test identification</b></article>
-          <article><b>Project catalog status</b></article>
-          <article><b>Fast drill-down to detailed TSR analysis</b></article>
-          <article><b>Multi-database project support</b></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section ai-decision" id="ai-decision-demo">
-      <div class="shell">
-        <div class="section-heading centered reveal">
-          <p class="eyebrow">AI Decision Summary</p>
-          <h2>From Project Data to Decision-Ready Engineering Insight</h2>
-          <p>
-            MySTDF combines project yield, first-fail behavior, hardware-bin loss, ranked risk items, and engineering evidence into one decision-oriented summary. AI assists by organizing the evidence and prioritizing candidates while engineers retain control of the final conclusion.
-          </p>
-        </div>
-
-        <div class="ai-dashboard reveal" aria-label="Illustrative AI-assisted decision summary dashboard using synthetic demo data">
-          <div class="dashboard-title-row">
-            <div>
-              <p class="dashboard-kicker">MySTDF Decision Workspace</p>
-              <h3>AI-Assisted Project Summary</h3>
+        <figure class="ats-dashboard" aria-labelledby="dashboard-title">
+          <div class="dash-layout">
+            <div class="dash-source">
+              <strong>ATE tester</strong>
+              <img src="assets/ats-flow-tester.png" width="360" height="360" alt="">
+              <span>STDF file transfer</span>
+              <i aria-hidden="true"></i>
             </div>
-            <span class="demo-badge">Demo Data</span>
-          </div>
-
-          <div class="kpi-grid" aria-label="Synthetic project KPI summary">
-            <article class="kpi-card"><span>Overall Yield</span><strong>82.9%</strong><em>Stable demo level</em></article>
-            <article class="kpi-card"><span>Total Samples</span><strong>10,993</strong><em>Demo devices</em></article>
-            <article class="kpi-card"><span>First Fail Items</span><strong>9</strong><em>Ranked candidates</em></article>
-            <article class="kpi-card"><span>Checked Scope</span><strong>3</strong><em>Lots / groups</em></article>
-            <article class="kpi-card"><span>HB Count</span><strong>11</strong><em>Hardware bins</em></article>
-          </div>
-
-          <div class="decision-grid decision-grid-main">
-            <article class="dashboard-panel chart-panel">
-              <div class="panel-heading">
-                <h4>Yield Trend and First-Fail Distribution</h4>
-                <span>8 demo wafers</span>
-              </div>
-              <svg class="decision-chart" viewBox="0 0 760 330" role="img" aria-label="Illustrative yield trend line and stacked first-fail distribution bars for demo wafers">
-                <g class="decision-chart-grid">
-                  <line x1="58" y1="48" x2="720" y2="48"/>
-                  <line x1="58" y1="108" x2="720" y2="108"/>
-                  <line x1="58" y1="168" x2="720" y2="168"/>
-                  <line x1="58" y1="228" x2="720" y2="228"/>
-                  <line x1="58" y1="276" x2="720" y2="276"/>
-                </g>
-                <g class="axis-labels">
-                  <text x="22" y="52">90%</text>
-                  <text x="22" y="112">86%</text>
-                  <text x="22" y="172">82%</text>
-                  <text x="22" y="232">78%</text>
-                </g>
-                <g class="stacked-bars" aria-hidden="true">
-                  <rect class="bar-red" x="88" y="203" width="34" height="73"/><rect class="bar-orange" x="88" y="179" width="34" height="24"/><rect class="bar-blue" x="88" y="164" width="34" height="15"/>
-                  <rect class="bar-red" x="170" y="214" width="34" height="62"/><rect class="bar-orange" x="170" y="190" width="34" height="24"/><rect class="bar-blue" x="170" y="176" width="34" height="14"/>
-                  <rect class="bar-red" x="252" y="225" width="34" height="51"/><rect class="bar-orange" x="252" y="202" width="34" height="23"/><rect class="bar-blue" x="252" y="187" width="34" height="15"/>
-                  <rect class="bar-red" x="334" y="229" width="34" height="47"/><rect class="bar-orange" x="334" y="207" width="34" height="22"/><rect class="bar-blue" x="334" y="192" width="34" height="15"/>
-                  <rect class="bar-red" x="416" y="231" width="34" height="45"/><rect class="bar-orange" x="416" y="211" width="34" height="20"/><rect class="bar-blue" x="416" y="196" width="34" height="15"/>
-                  <rect class="bar-red" x="498" y="233" width="34" height="43"/><rect class="bar-orange" x="498" y="214" width="34" height="19"/><rect class="bar-blue" x="498" y="200" width="34" height="14"/>
-                  <rect class="bar-red" x="580" y="235" width="34" height="41"/><rect class="bar-orange" x="580" y="218" width="34" height="17"/><rect class="bar-blue" x="580" y="205" width="34" height="13"/>
-                  <rect class="bar-red" x="662" y="238" width="34" height="38"/><rect class="bar-orange" x="662" y="222" width="34" height="16"/><rect class="bar-blue" x="662" y="210" width="34" height="12"/>
-                </g>
-                <polyline class="yield-line" points="105,205 187,212 269,190 351,176 433,169 515,166 597,164 679,162"/>
-                <g class="yield-points" aria-hidden="true">
-                  <circle cx="105" cy="205" r="5"/><circle cx="187" cy="212" r="5"/><circle cx="269" cy="190" r="5"/><circle cx="351" cy="176" r="5"/>
-                  <circle cx="433" cy="169" r="5"/><circle cx="515" cy="166" r="5"/><circle cx="597" cy="164" r="5"/><circle cx="679" cy="162" r="5"/>
-                </g>
-                <g class="wafer-labels">
-                  <text x="105" y="308">DEMO-W01</text><text x="187" y="308">DEMO-W02</text><text x="269" y="308">DEMO-W03</text><text x="351" y="308">DEMO-W04</text>
-                  <text x="433" y="308">DEMO-W05</text><text x="515" y="308">DEMO-W06</text><text x="597" y="308">DEMO-W07</text><text x="679" y="308">DEMO-W08</text>
-                </g>
+            <button class="dash-screen" type="button" aria-label="Enlarge BestEDA dashboard" aria-haspopup="dialog" aria-describedby="dashboard-caption">
+              <!-- Keep the complete slide 12 screenshot and its original colored callouts together. -->
+              <svg viewBox="0 0 1250 667" width="1250" height="667" role="img" aria-label="BestEDA interface with Parameter G highlighted in the test ranking, the analysis summary, wafer maps, zone trend, probability plot and test sites.">
+                <image href="assets/ats-dashboard-demo.png" width="1250" height="667"/>
+                <rect x="24" y="3" width="64" height="17" fill="#f2f5f8"/>
+                <text x="28" y="15.5" fill="#141d26" font-family="Segoe UI, sans-serif" font-size="11.5">BestEDA</text>
               </svg>
-              <p class="panel-caption">Yield trend and first-fail distribution help engineers identify unstable wafers and dominant loss contributors.</p>
-            </article>
+            </button>
+          </div>
+          <figcaption>
+            <p id="dashboard-caption">Trace a flagged <strong>Parameter G</strong> reading to its device ID, site and wafer coordinates.</p>
+            <details class="device-trace">
+              <summary>Device-level traceability</summary>
+              <p>For each device, check the pass/fail result, hard and soft bins, and the first and last tests that failed.</p>
+            </details>
+            <div class="dash-footer">
+              <span>Demo data · ATS 2026, LBR-8 · © 2026 IEEE</span>
+              <button type="button" class="dash-expand" aria-haspopup="dialog">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/>
+                </svg>
+                Enlarge dashboard
+              </button>
+            </div>
+          </figcaption>
+        </figure>
+        <dialog class="dash-dialog" aria-labelledby="dash-detail-title">
+          <div class="dash-toolbar">
+            <h3 id="dash-detail-title">BestEDA dashboard</h3>
+            <div role="group" aria-label="Dashboard zoom">
+              <button type="button" data-scale="fit">Fit</button>
+              <button type="button" data-scale="1">100%</button>
+              <button type="button" data-scale="1.5">150%</button>
+            </div>
+            <button type="button" class="dash-close" aria-label="Close dashboard" autofocus>×</button>
+          </div>
+          <div class="dash-viewport" tabindex="0" role="region" aria-label="Dashboard preview. Scroll to see more at higher zoom."></div>
+        </dialog>
 
-            <div class="decision-side">
-              <article class="dashboard-panel risk-panel">
-                <div class="panel-heading">
-                  <h4>Top Risk Items</h4>
-                  <span>Ranked risk</span>
-                </div>
-                <div class="table-scroll">
-                  <table class="decision-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Rank</th>
-                        <th scope="col">First Fail</th>
-                        <th scope="col">HB</th>
-                        <th scope="col">Test</th>
-                        <th scope="col">FF %</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr><th scope="row">1</th><td>FF_001</td><td>HB187</td><td>DEMO_SUPPLY_CURRENT</td><td><span class="risk-badge risk-high">High 3.58%</span></td></tr>
-                      <tr><th scope="row">2</th><td>FF_002</td><td>HB156</td><td>DEMO_OUTPUT_LEVEL</td><td><span class="risk-badge risk-medium">Medium 3.16%</span></td></tr>
-                      <tr><th scope="row">3</th><td>FF_003</td><td>HB156</td><td>DEMO_CONTINUITY_POS</td><td><span class="risk-badge risk-medium">Medium 2.58%</span></td></tr>
-                      <tr><th scope="row">4</th><td>FF_004</td><td>HB42</td><td>DEMO_ADC_LINEARITY</td><td><span class="risk-badge risk-low">Lower 0.67%</span></td></tr>
-                      <tr><th scope="row">5</th><td>FF_005</td><td>HB11</td><td>DEMO_RF_GAIN</td><td><span class="risk-badge risk-low">Lower 0.60%</span></td></tr>
-                    </tbody>
-                  </table>
-                </div>
-              </article>
+        <section class="pareto" id="bin-pareto" aria-labelledby="pareto-title">
+          <div class="pareto-intro">
+            <h3 id="pareto-title">Bin Pareto</h3>
+            <span>Synthetic data</span>
+          </div>
+          <p class="pareto-lead">Trace first failures from hard bin (HB) to soft bin (SB) and see which tests contribute most.</p>
+          <div class="pareto-demo" hidden>
+            <table aria-label="First failures ranked by parameter">
+              <thead>
+                <tr><th>Rank</th><th>HB</th><th>SB</th><th>Parameter</th><th>Count</th><th>First fail</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <div class="pareto-tools">
+              <div role="tablist" aria-label="Bin Pareto views">
+                <button type="button" role="tab" id="pareto-tab" aria-selected="true" aria-controls="pareto-overview">Pareto</button>
+                <button type="button" role="tab" id="plots-tab" aria-selected="false" aria-controls="parameter-plots" tabindex="-1">Parameter Plots</button>
+              </div>
+              <button class="pareto-reset" type="button" hidden>Clear filter</button>
+            </div>
+            <div role="tabpanel" id="pareto-overview" aria-labelledby="pareto-tab">
+              <div class="pareto-bins">
+                <h4>Batch yield <strong></strong></h4>
+                <div class="pareto-yield" aria-hidden="true"><i></i></div>
+                <h4>Hard bin</h4>
+                <div class="pareto-hb"></div>
+                <h4>Soft bin</h4>
+                <div class="pareto-sb"></div>
+              </div>
+              <div class="pareto-main">
+                <h4>Weighted first fail by parameter</h4>
+                <div class="pareto-bars"></div>
+                <p class="pareto-summary"></p>
+              </div>
+            </div>
+            <div role="tabpanel" id="parameter-plots" aria-labelledby="plots-tab" hidden>
+              <div class="pareto-plot-head">
+                <h4></h4>
+                <span>Normalized measurements</span>
+              </div>
+              <div class="pareto-charts">
+                <div><h5>Probability</h5><div class="pareto-probability"></div></div>
+                <div><h5>Touchdown × Site</h5><div class="pareto-sites"></div></div>
+              </div>
+              <p class="pareto-finding"></p>
+            </div>
+            <p class="pareto-help" role="status"></p>
+          </div>
+        </section>
+      </div>
+    </section>
 
-              <article class="dashboard-panel insight-panel">
-                <div class="panel-heading">
-                  <h4>Key Insight</h4>
-                  <span>Illustrative AI-Assisted Summary</span>
+    <section class="section root-cause-evidence" id="root-cause-evidence" aria-labelledby="upstream-case">
+      <div class="shell ats-review">
+        <div class="section-heading centered">
+          <p class="eyebrow">Correlation &amp; Pattern</p>
+          <h2 id="upstream-case">Which upstream tests track the failure?</h2>
+          <p>Follow the red rings to see how devices that failed Target T performed on two earlier tests.</p>
+        </div>
+
+        <figure class="ats-evidence">
+          <div class="ats-flow">
+            <div class="ats-target">
+              <h3>Target pattern</h3>
+              <div class="ats-target-plot">
+                <h4>Target T</h4>
+                <div class="ats-probability">
+                  <button type="button" data-lightbox-src="assets/ats-target-pattern.png"
+                          data-lightbox-alt="Target T normal probability plot showing failures in the upper tail."
+                          aria-label="Enlarge the Target T probability plot">
+                    <img src="assets/ats-target-probability.png" width="464" height="445" loading="lazy"
+                         alt="Target T normal probability plot. The failing devices are clustered at the high end of the measured current.">
+                  </button>
+                  <span class="percentile" style="--tick: 9%">99.9%</span>
+                  <span class="percentile" style="--tick: 28.3%">95%</span>
+                  <span class="percentile" style="--tick: 51%">50%</span>
+                  <span class="percentile" style="--tick: 74.2%">5%</span>
+                  <span class="percentile" style="--tick: 93.5%">0.1%</span>
+                  <span class="current" style="--tick: 4.5%">80</span>
+                  <span class="current" style="--tick: 29.5%">100</span>
+                  <span class="current" style="--tick: 54.5%">120</span>
+                  <span class="current" style="--tick: 79.5%">140</span>
                 </div>
+                <p>Target current (µA)</p>
+              </div>
+              <div class="ats-target-note">
+                <div class="ats-legend"><span>All results</span><span class="ats-fail">Target failures</span></div>
+                <p class="ats-insight">Failures cluster in the upper tail.</p>
+              </div>
+            </div>
+
+            <div class="ats-candidates">
+              <h3>Upstream candidates</h3>
+              <div class="ats-candidate">
+                <div class="ats-scores">
+                  <h4>Candidate A</h4>
+                  <span>Rank corr. <b>+0.915</b></span>
+                  <span>Sep. <b>8.47</b></span>
+                  <span>Lift <b>9.58</b></span>
+                </div>
+                <div class="ats-plots">
+                  <div>
+                    <strong>Correlation · <i>r</i> = +0.940</strong>
+                    <button type="button" data-lightbox-src="assets/ats-a-correlation.png"
+                            data-lightbox-alt="Higher A current tracks higher Target T current." aria-label="Enlarge candidate A correlation plot">
+                      <img src="assets/ats-a-correlation.png" width="577" height="229" alt="Higher A current tracks higher Target T current." loading="lazy">
+                    </button>
+                    <p class="ats-axis">A current (mA)</p>
+                  </div>
+                  <div>
+                    <strong>Normal probability</strong>
+                    <button type="button" data-lightbox-src="assets/ats-a-probability.png"
+                            data-lightbox-alt="Target failures cluster at the high end of A current." aria-label="Enlarge candidate A probability plot">
+                      <img src="assets/ats-a-probability.png" width="552" height="229" alt="Target failures cluster at the high end of A current." loading="lazy">
+                    </button>
+                    <p class="ats-axis">A current (mA)</p>
+                  </div>
+                </div>
+              </div>
+              <div class="ats-candidate">
+                <div class="ats-scores">
+                  <h4>Candidate B</h4>
+                  <span>Rank corr. <b>+0.923</b></span>
+                  <span>Sep. <b>10.79</b></span>
+                  <span>Lift <b>9.75</b></span>
+                </div>
+                <div class="ats-plots">
+                  <div>
+                    <strong>Correlation · <i>r</i> = −0.939</strong>
+                    <button type="button" data-lightbox-src="assets/ats-b-correlation.png"
+                            data-lightbox-alt="Target T current is high at low B trim codes." aria-label="Enlarge candidate B correlation plot">
+                      <img src="assets/ats-b-correlation.png" width="577" height="239" alt="Target T current is high at low B trim codes." loading="lazy">
+                    </button>
+                    <p class="ats-axis">B trim code (0–31)</p>
+                  </div>
+                  <div>
+                    <strong>Normal probability</strong>
+                    <button type="button" data-lightbox-src="assets/ats-b-probability.png"
+                            data-lightbox-alt="Target failures cluster at the low end of B trim codes." aria-label="Enlarge candidate B probability plot">
+                      <img src="assets/ats-b-probability.png" width="552" height="239" alt="Target failures cluster at the low end of B trim codes." loading="lazy">
+                    </button>
+                    <p class="ats-axis">B trim code (31 off scale)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ats-checks">
+              <h3>Engineer verification</h3>
+              <div class="ats-summary">
+                <h4>Evidence summary</h4>
+                <p>Devices that fail Target T tend to have higher A current and lower B trim codes.</p>
+              </div>
+              <div class="ats-next">
+                <h4>Next checks</h4>
                 <ul>
-                  <li>Yield recovered after an initial dip and is stable around 82-90%.</li>
-                  <li>Nine first-fail items were detected; the top three contribute most of the observed loss.</li>
-                  <li>Prioritize the highest-risk tests and verify their wafer, site, and hardware-bin evidence.</li>
+                  <li>Compare the highlighted devices in both plots.</li>
+                  <li>Review the test sequence.</li>
+                  <li>Verify the suspected cause.</li>
                 </ul>
-              </article>
+              </div>
             </div>
           </div>
 
-          <div class="decision-grid decision-grid-tables">
-            <article class="dashboard-panel">
-              <div class="panel-heading">
-                <h4>Wafer Performance Snapshot</h4>
-                <span>Heatmap-style demo values</span>
-              </div>
-              <div class="table-scroll">
-                <table class="decision-table heatmap-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Wafer</th>
-                      <th scope="col">Yield %</th>
-                      <th scope="col">HB156</th>
-                      <th scope="col">HB187</th>
-                      <th scope="col">HB10</th>
-                      <th scope="col">HB42</th>
-                      <th scope="col">HB140</th>
-                      <th scope="col">Weighted Avg.</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr><th scope="row">DEMO-W01</th><td>78.1%</td><td class="heat-high">High 3.9</td><td class="heat-high">High 4.1</td><td class="heat-mid">Mod 2.7</td><td class="heat-low">Low 0.6</td><td class="heat-mid">Mod 1.8</td><td>2.62</td></tr>
-                    <tr><th scope="row">DEMO-W02</th><td>79.4%</td><td class="heat-mid">Mod 2.8</td><td class="heat-high">High 3.4</td><td class="heat-mid">Mod 2.1</td><td class="heat-low">Low 0.5</td><td class="heat-mid">Mod 1.5</td><td>2.06</td></tr>
-                    <tr><th scope="row">DEMO-W03</th><td>82.0%</td><td class="heat-mid">Mod 2.2</td><td class="heat-mid">Mod 2.4</td><td class="heat-low">Low 1.0</td><td class="heat-low">Low 0.4</td><td class="heat-low">Low 0.9</td><td>1.38</td></tr>
-                    <tr><th scope="row">DEMO-W04</th><td>83.1%</td><td class="heat-low">Low 1.4</td><td class="heat-mid">Mod 1.9</td><td class="heat-low">Low 0.8</td><td class="heat-low">Low 0.3</td><td class="heat-low">Low 0.7</td><td>1.02</td></tr>
-                    <tr><th scope="row">DEMO-W05</th><td>84.0%</td><td class="heat-low">Low 1.2</td><td class="heat-mid">Mod 1.6</td><td class="heat-low">Low 0.7</td><td class="heat-low">Low 0.2</td><td class="heat-low">Low 0.6</td><td>0.86</td></tr>
-                    <tr><th scope="row">DEMO-W06</th><td>84.5%</td><td class="heat-low">Low 1.1</td><td class="heat-low">Low 1.3</td><td class="heat-low">Low 0.6</td><td class="heat-low">Low 0.2</td><td class="heat-low">Low 0.5</td><td>0.74</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </article>
-
-            <article class="dashboard-panel">
-              <div class="panel-heading">
-                <h4>First-Fail Detail</h4>
-                <span>Short public demo table</span>
-              </div>
-              <div class="table-scroll">
-                <table class="decision-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">First Fail</th>
-                      <th scope="col">HB</th>
-                      <th scope="col">Test</th>
-                      <th scope="col">FF %</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr><th scope="row">FF_001</th><td>HB187</td><td>DEMO_SUPPLY_CURRENT</td><td>3.58%</td></tr>
-                    <tr><th scope="row">FF_002</th><td>HB156</td><td>DEMO_OUTPUT_LEVEL</td><td>3.16%</td></tr>
-                    <tr><th scope="row">FF_003</th><td>HB156</td><td>DEMO_CONTINUITY_POS</td><td>2.58%</td></tr>
-                    <tr><th scope="row">FF_004</th><td>HB42</td><td>DEMO_ADC_LINEARITY</td><td>0.67%</td></tr>
-                    <tr><th scope="row">FF_005</th><td>HB11</td><td>DEMO_RF_GAIN</td><td>0.60%</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </article>
-          </div>
-
-          <div class="decision-flow" aria-label="Engineering decision flow">
-            <article><span>Issue Detection</span><p>Yield, first fail, and AI grouping</p></article>
-            <i aria-hidden="true">-></i>
-            <article><span>Root-Cause Candidate</span><p>First-fail, hardware-bin, correlation, and pattern analysis</p></article>
-            <i aria-hidden="true">-></i>
-            <article><span>Evidence</span><p>Wafer maps, site behavior, distribution, and HB heatmap</p></article>
-            <i aria-hidden="true">-></i>
-            <article><span>Recommended Action</span><p>Focused verification and next engineering steps</p></article>
-          </div>
-
-          <div class="decision-conclusion">
-            <strong>Focus -> Prioritize -> Improve</strong>
-            <p>Data-driven decision support for higher yield and faster time to resolution.</p>
-          </div>
-
-          <p class="demo-disclaimer">This public demo uses synthetic data to illustrate the MySTDF decision workflow.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section root-cause-evidence" id="root-cause-evidence">
-      <div class="shell">
-        <div class="section-heading centered reveal">
-          <p class="eyebrow">AI Root-Cause Evidence</p>
-          <h2>From Correlation to Root-Cause Evidence</h2>
-          <p>
-            MySTDF ranks upstream candidates using correlation, separation, lift, test role, and multi-view verification. Engineers can compare statistical relationships, distribution behavior, and supporting evidence before selecting the most likely root-cause candidate.
-          </p>
-          <p>
-            AI organizes and ranks the evidence. Engineers review the relationships, verify the supporting plots, and retain control of the final conclusion.
-          </p>
-        </div>
-
-        <div class="evidence-metric-strip reveal" aria-label="Illustrative evidence metrics">
-          <span>Illustrative Metrics</span>
-          <article><b>0.92</b><small>Top Correlation</small></article>
-          <article><b>8.4</b><small>Separation</small></article>
-          <article><b>9.6x</b><small>Lift</small></article>
-          <article><b>3</b><small>Ranked Candidates</small></article>
-        </div>
-
-        <figure class="screenshot-figure wide evidence-shot reveal">
-          <button class="screenshot-button" type="button" data-lightbox-src="assets/screenshots/ai-root-cause-evidence.png" data-lightbox-alt="Annotated MySTDF root-cause evidence view showing an AI-assisted summary, ranked upstream candidates, correlation plots, probability plots, and recommended next checks.">
-            <picture>
-              <source srcset="assets/screenshots/ai-root-cause-evidence.webp" type="image/webp">
-              <img src="assets/screenshots/ai-root-cause-evidence.png" width="1600" height="835" alt="Annotated MySTDF root-cause evidence view showing an AI-assisted summary, ranked upstream candidates, correlation plots, probability plots, and recommended next checks." loading="lazy" decoding="async">
-            </picture>
-            <span class="sr-only">Open root-cause evidence screenshot</span>
-          </button>
-          <figcaption>MySTDF connects ranked correlation evidence with distribution behavior, test roles, and multi-view verification to support a traceable engineering decision.</figcaption>
+          <figcaption>
+            <span>Correlation plots use Target T (µA) on the vertical axis. Probability plots use z-scores.</span>
+            <span class="ats-source">ATS 2026 · LBR-8 · © 2026 IEEE</span>
+            <a href="assets/ats-root-cause-review.png" target="_blank" rel="noopener">View full diagram ↗</a>
+          </figcaption>
         </figure>
 
-        <div class="evidence-card-grid reveal">
-          <article class="evidence-card evidence-red">
-            <span class="stage-label">Summary</span>
-            <h3>AI Root-Cause Summary</h3>
-            <p>Summarize the target failure, statistical evidence, abnormal tail behavior, candidate type, investigation scope, and recommended next check.</p>
-            <ul>
-              <li>Target failure summary</li>
-              <li>Outlier and tail evidence</li>
-              <li>Candidate type and role</li>
-              <li>Recommended next step</li>
-            </ul>
-          </article>
-          <article class="evidence-card evidence-purple">
-            <span class="stage-label">Ranking</span>
-            <h3>Upstream Evidence Ranking</h3>
-            <p>Rank upstream tests using correlation, separation, lift, role, and test type so engineers can focus on the strongest root-cause candidates first.</p>
-            <ul>
-              <li>Correlation strength</li>
-              <li>Distribution separation</li>
-              <li>Lift score</li>
-              <li>Device / program / monitor role</li>
-            </ul>
-          </article>
-          <article class="evidence-card evidence-blue">
-            <span class="stage-label">Verification</span>
-            <h3>Multi-View Verification</h3>
-            <p>Verify each candidate using correlation plots, normalized probability plots, distribution shape, specification behavior, and consistency across multiple perspectives.</p>
-            <ul>
-              <li>Relationship strength</li>
-              <li>Tail and pattern behavior</li>
-              <li>Specification-limit behavior</li>
-              <li>Cross-view consistency</li>
-            </ul>
-          </article>
-        </div>
+        <details class="ats-method">
+          <summary>How BestEDA ranks candidates for engineering review</summary>
+          <div class="evidence-card-grid">
+            <article class="evidence-card evidence-red">
+              <span class="stage-label">Summary</span>
+              <h3>AI Root-Cause Summary</h3>
+              <p>Summarize the target failure, statistical evidence, abnormal tail behavior, candidate type, investigation scope, and recommended next check.</p>
+              <ul>
+                <li>Target failure summary</li>
+                <li>Outlier and tail evidence</li>
+                <li>Candidate type and role</li>
+                <li>Recommended next step</li>
+              </ul>
+            </article>
+            <article class="evidence-card evidence-purple">
+              <span class="stage-label">Ranking</span>
+              <h3>Upstream Evidence Ranking</h3>
+              <p>Rank upstream tests using correlation, separation, lift, role, and test type so engineers can focus on the strongest root-cause candidates first.</p>
+              <ul>
+                <li>Correlation strength</li>
+                <li>Distribution separation</li>
+                <li>Lift score</li>
+                <li>Device / program / monitor role</li>
+              </ul>
+            </article>
+            <article class="evidence-card evidence-blue">
+              <span class="stage-label">Verification</span>
+              <h3>Multi-View Verification</h3>
+              <p>Verify each candidate using correlation plots, normalized probability plots, distribution shape, specification behavior, and consistency across multiple perspectives.</p>
+              <ul>
+                <li>Relationship strength</li>
+                <li>Tail and pattern behavior</li>
+                <li>Specification-limit behavior</li>
+                <li>Cross-view consistency</li>
+              </ul>
+            </article>
+          </div>
+        </details>
 
-        <div class="evidence-flow reveal" aria-label="Root-cause evidence decision flow">
-          <article><span>Target Failure</span></article>
-          <i aria-hidden="true">-></i>
-          <article><span>Upstream Ranking</span></article>
-          <i aria-hidden="true">-></i>
-          <article><span>Multi-View Evidence</span></article>
-          <i aria-hidden="true">-></i>
-          <article><span>Root-Cause Candidate</span></article>
-          <i aria-hidden="true">-></i>
-          <article><span>Recommended Next Check</span></article>
-        </div>
+        <section class="ats-cases" id="ats-cases" aria-labelledby="ats-cases-title">
+          <div class="case-heading">
+            <h3 id="ats-cases-title">ATS case studies</h3>
+            <span>ATS 2026 · LBR-8</span>
+          </div>
 
-        <p class="public-demo-note reveal">This public demo uses synthetic and anonymized data to illustrate the MySTDF evidence-ranking workflow.</p>
+          <div class="case-book">
+            <div class="case-tabs" role="tablist" aria-label="ATS case studies" hidden>
+              <button type="button" role="tab" id="ats-open-short" aria-controls="case-open-short" aria-selected="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 10h18M3 15h18M9 4v16m6-16v16"/><path d="M3 10h6v10H3z" fill="currentColor"/></svg>
+                Open/short
+              </button>
+              <button type="button" role="tab" id="ats-pin-contact" aria-controls="case-pin-contact" aria-selected="false" tabindex="-1">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16M6 3v7l2 4 2-4V3m4 0v9l2 4 2-4V3M3 21h18M5 18h6m3 0h4"/></svg>
+                Pin contact
+              </button>
+              <button type="button" role="tab" id="ats-power-gain" aria-controls="case-power-gain" aria-selected="false" tabindex="-1">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 17 20 5"/><circle cx="8" cy="11" r="1.3"/><circle cx="15" cy="14" r="1.3"/><circle cx="14" cy="5" r="1.3"/></svg>
+                Power &amp; gain
+              </button>
+              <button type="button" role="tab" id="ats-wafer-trim" aria-controls="case-wafer-trim" aria-selected="false" tabindex="-1">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16h5v-5h5V6h5M6 4v6m-3-3 3 3 3-3"/></svg>
+                Wafer trim
+              </button>
+            </div>
+
+            <article class="ats-case" id="case-open-short" role="tabpanel" aria-labelledby="ats-open-short" tabindex="0">
+              <figure class="case-visual">
+                <table class="pin-matrix">
+                  <caption>Open/short failures by site</caption>
+                  <thead>
+                    <tr><th scope="col">Pin / test</th><th scope="col">S1</th><th scope="col">S2</th><th scope="col">S3</th><th scope="col">S4</th><th scope="col">S5</th><th scope="col">S6</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">A / T1</th><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
+                    <tr><th scope="row">A / T2</th><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
+                    <tr><th scope="row">B / T3</th><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
+                    <tr><th scope="row">C / T4</th><td class="single-site">◆</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+                    <tr><th scope="row">D / T5</th><td class="single-site">◆</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+                  </tbody>
+                </table>
+                <figcaption class="pin-key">
+                  <span><b>●</b> Multiple sites</span>
+                  <span><b>◆</b> Site 1 only</span>
+                  <span><b>–</b> No failures</span>
+                </figcaption>
+              </figure>
+              <div class="case-notes">
+                <h4>Which pins need a contact check?</h4>
+                <p>Pins A and B failed across all six sites. Pins C and D failed only at Site 1, so start there.</p>
+                <div class="case-action">
+                  <strong>Next check</strong>
+                  <p>Review the touchdown plots for pins C and D, inspect the Site 1 contact path and retest both pins.</p>
+                </div>
+                <small>Slide 9 · Pin and test aliases · Failure rates omitted</small>
+              </div>
+            </article>
+
+            <article class="ats-case" id="case-pin-contact" role="tabpanel" aria-labelledby="ats-pin-contact" tabindex="0">
+              <figure class="case-visual">
+                <button type="button" class="case-zoom" data-lightbox-src="assets/ats-contact.png" data-lightbox-alt="Site distributions, touchdown heatmap and pin map from ATS Figure 2." aria-label="Enlarge the site and pin maps">
+                  <img src="assets/ats-contact.png" width="1878" height="711" loading="lazy" alt="Site medians line up, but the touchdown heatmap contains isolated hot spots. The pin map highlights individual contacts.">
+                  <span>Enlarge figure</span>
+                </button>
+              </figure>
+              <div class="case-notes">
+                <h4>What did the site medians miss?</h4>
+                <p>In this separate case, site medians looked similar. Plotting each touchdown by site revealed hot spots. The pin map narrowed the search to individual contacts.</p>
+                <div class="case-action verified">
+                  <strong>Verified fix</strong>
+                  <p>Engineers confirmed and corrected a pin-contact issue. The paper did not report a yield recovery percentage.</p>
+                </div>
+                <small>Slide 10 · Figure 2 · Anonymized site and pin maps</small>
+              </div>
+            </article>
+
+            <article class="ats-case" id="case-power-gain" role="tabpanel" aria-labelledby="ats-power-gain" tabindex="0">
+              <figure class="case-visual">
+                <button type="button" class="case-zoom" data-lightbox-src="assets/ats-power-gain.png" data-lightbox-alt="Target T versus Monitor A and Gain B, two correlation plots from ATS Figure 3." aria-label="Enlarge the power and gain plots">
+                  <img src="assets/ats-power-gain.png" width="1512" height="1326" loading="lazy" alt="Red-ringed devices have low values of Target T in both the Monitor A and Gain B plots.">
+                  <span>Enlarge figure</span>
+                </button>
+              </figure>
+              <div class="case-notes">
+                <h4>Do power and gain track the same failure?</h4>
+                <p>Both <strong>Monitor A (r = 0.966)</strong> and <strong>Gain B (r = 0.952)</strong> tracked Target T. Red rings mark devices with low target values.</p>
+                <div class="case-action">
+                  <strong>Next check</strong>
+                  <p>Check whether the same devices fail in both plots. A shared cause still needs independent verification.</p>
+                </div>
+                <small>Slide 10 · Figure 3 · 48 observations per anonymized pair</small>
+              </div>
+            </article>
+
+            <article class="ats-case" id="case-wafer-trim" role="tabpanel" aria-labelledby="ats-wafer-trim" tabindex="0">
+              <figure class="case-visual">
+                <button type="button" class="case-zoom" data-lightbox-src="assets/ats-trim-before.png" data-lightbox-alt="Stage E codes before wafer trim." aria-label="Enlarge the before-trim plot">
+                  <img src="assets/ats-trim-before.png" width="632" height="185" loading="lazy" alt="Before trim, Stage E codes cluster near zero.">
+                </button>
+                <button type="button" class="case-zoom" data-lightbox-src="assets/ats-trim-after.png" data-lightbox-alt="Stage E codes after wafer trim." aria-label="Enlarge the after-trim plot">
+                  <img src="assets/ats-trim-after.png" width="642" height="185" loading="lazy" alt="After trim, Stage E codes cover a wider range.">
+                </button>
+                <figcaption>Select either plot to enlarge it.</figcaption>
+              </figure>
+              <div class="case-notes">
+                <h4>Did wafer trim carry through to final test?</h4>
+                <p>At Stage E, codes clustered near zero before trim and spread out afterward. The touchdown map flagged Site F in both stages E and D.</p>
+                <div class="case-action">
+                  <strong>Next check</strong>
+                  <p>Match devices by ECID across wafer and final test. Apply the same retest rule and compare trim code, test status and site for each device.</p>
+                </div>
+                <small>Slide 11 · Device-level verification pending</small>
+              </div>
+            </article>
+          </div>
+        </section>
       </div>
     </section>
 
-    <section class="section section-dark" id="ai-reports">
+    <section class="section section-dark" id="ai-reports" aria-labelledby="ai-analysis-title">
       <div class="shell">
-        <div class="section-heading centered reveal">
-          <p class="eyebrow">Engineering Intelligence</p>
-          <h2>From Engineering Evidence to Root-Cause Candidates</h2>
-          <p>
-            AI assists the investigation by organizing evidence, detecting patterns, and ranking root-cause candidates. Engineers retain visibility into the data, logic, and final decision.
-          </p>
+        <div class="section-heading centered">
+          <p class="eyebrow">AI-Assisted Analysis</p>
+          <h2 id="ai-analysis-title">What should the team check next?</h2>
+          <p>BestEDA ranks possible causes and shows the evidence behind each one. Engineers decide what to verify.</p>
         </div>
 
         <div class="layer-grid">
-          <article class="layer-card reveal">
-            <span class="layer-number">01</span>
-            <p class="layer-label">Evidence</p>
+          <article class="layer-card">
+            <span class="layer-number" aria-hidden="true">01</span>
             <h3>Correlation and Pattern Detection</h3>
-            <ul>
-              <li>Wafer, site, bin, and parametric verification</li>
-              <li>Upstream evidence ranking</li>
-              <li>Repeated pattern and outlier review</li>
-            </ul>
+            <p>Compare wafers, sites, bins and measurements to find recurring failures and outliers.</p>
           </article>
-          <article class="layer-card reveal">
-            <span class="layer-number">02</span>
-            <p class="layer-label">Confidence</p>
+          <article class="layer-card">
+            <span class="layer-number" aria-hidden="true">02</span>
             <h3>Root-Cause Candidate Confidence</h3>
-            <ul>
-              <li>Candidate confidence scoring</li>
-              <li>Supporting evidence for each candidate</li>
-              <li>Traceable engineering assumptions</li>
-            </ul>
+            <p>Review the upstream test results and assumptions behind each candidate’s confidence score.</p>
           </article>
-          <article class="layer-card reveal">
-            <span class="layer-number">03</span>
-            <p class="layer-label">Decision Support</p>
+          <article class="layer-card">
+            <span class="layer-number" aria-hidden="true">03</span>
             <h3>Recommended Next Checks</h3>
-            <ul>
-              <li>Recommended next check</li>
-              <li>Engineer-controlled final decisions</li>
-              <li>Focused paths into automated reporting</li>
-            </ul>
+            <p>Choose which checks to run and include the supporting evidence in your engineering report.</p>
           </article>
         </div>
-      </div>
-    </section>
 
-    <section class="section report-section" id="auto-report">
-      <div class="shell report-layout">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Auto Report</p>
-          <h2>Decision-Ready Output, Not Just Exported Charts</h2>
-          <p>
-            The report structure follows the way engineers communicate a problem: issue, root-cause candidate, supporting evidence, confidence, and recommended action.
-          </p>
-          <div class="report-steps" aria-label="Auto report flow">
-            <span>Issue</span><i aria-hidden="true">-></i><span>Root Cause</span><i aria-hidden="true">-></i><span>Evidence</span><i aria-hidden="true">-></i><span>Action</span>
-          </div>
-          <ul class="report-list">
-            <li>Issue summary</li>
-            <li>Root-cause candidate and why</li>
-            <li>Supporting evidence</li>
-            <li>Confidence</li>
-            <li>Recommended action</li>
-            <li>Excel or presentation-ready output</li>
+        <div class="engineering-rules" id="learning" role="region" aria-labelledby="engineer-defined-intelligence">
+          <h3 id="engineer-defined-intelligence">Engineer-Defined Intelligence</h3>
+          <ul>
+            <li>
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                <path d="M3 3h9l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.5"/>
+              </svg>
+              <div>
+                <h4>Custom test classification</h4>
+                <p>Group tests by name using case-insensitive keywords such as “SCAN” or “RF”.</p>
+              </div>
+            </li>
+            <li>
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3 10 5-10 5L2 8Z M2 12l10 5 10-5M2 16l10 5 10-5"/>
+              </svg>
+              <div>
+                <h4>Reusable engineering knowledge</h4>
+                <p>Save rules for wafer, site, bin and correlation checks. Reuse them across projects.</p>
+              </div>
+            </li>
+            <li>
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>
+              </svg>
+              <div>
+                <h4>No constant retraining</h4>
+                <p>Update rules as test programs change. BestEDA applies them to future analyses.</p>
+              </div>
+            </li>
           </ul>
         </div>
+      </div>
+    </section>
 
-        <div class="report-mockup reveal" aria-label="Automated report preview">
-          <div class="paper-top">
-            <div><small>MySTDF AUTO REPORT</small><strong>Wafer Issue Summary</strong></div>
-            <span>Decision Ready</span>
+    <section class="section ai-decision" id="ai-decision-demo" aria-labelledby="project-summary-title">
+      <div class="shell" id="project-manager">
+        <div class="section-heading centered">
+          <h2 id="project-summary-title">AI-Assisted Project Summary</h2>
+          <p>Select a lot to see which wafers and tests account for its yield loss.</p>
+        </div>
+
+        <div class="ai-dashboard">
+          <div class="project-scope">
+            <h3>Project overview</h3>
+            <span class="project-demo">Synthetic data</span>
           </div>
-          <div class="paper-metrics">
-            <article><small>Yield</small><b>92.8%</b></article>
-            <article><small>Top Fail</small><b>HB 103</b></article>
-            <article><small>Risk</small><b>High</b></article>
-            <article><small>Confidence</small><b>0.86</b></article>
-          </div>
-          <div class="paper-content">
-            <section>
-              <h3>Issue Summary</h3>
-              <p>Yield loss is concentrated on one site with a repeated edge-ring wafer signature.</p>
-            </section>
-            <section>
-              <h3>Root-Cause Candidate</h3>
-              <p>Primary candidate: site-dependent contact or hardware path instability.</p>
-            </section>
-            <section>
-              <h3>Supporting Evidence</h3>
-              <div class="mini-evidence" aria-hidden="true">
-                <div class="mini-wafer"></div>
-                <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div>
+          <dl class="project-stats" hidden></dl>
+
+          <div class="project-overview">
+            <div class="project-lots">
+              <div class="project-heading">
+                <h3 id="lots-title">Compare yield across lots</h3>
+                <button type="button" class="lots-reset" aria-pressed="true" aria-controls="lot-details auto-report" hidden>All lots</button>
               </div>
-            </section>
-            <section>
-              <h3>Recommended Action</h3>
-              <p>Verify the affected contact path, compare continuity distributions, and review impacted samples.</p>
-            </section>
+              <table class="lot-table" aria-labelledby="lots-title">
+                <thead>
+                  <tr><th scope="col">Lot</th><th scope="col">Yield</th><th scope="col">Wafers</th><th scope="col">Top failure</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Lot A</th><td>98%</td><td>2</td><td>Test A</td></tr>
+                  <tr><th scope="row">Lot B</th><td>92%</td><td>3</td><td>Test B</td></tr>
+                  <tr><th scope="row">Lot C</th><td>97%</td><td>3</td><td>Test A</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="project-trend" hidden>
+              <h3>Yield by wafer</h3>
+              <div class="project-plot"></div>
+            </div>
+
+            <div class="project-insight">
+              <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                <path d="M10 3Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 3Z"/><path d="M18 1v8m-4-4h8"/>
+              </svg>
+              <div>
+                <h3>AI insight</h3>
+                <p role="status" aria-atomic="true">Lot B has the lowest yield at 92%. Start with Test B, its most frequent first failure.</p>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="section learning" id="learning">
-      <div class="shell">
-        <div class="section-heading centered reveal">
-          <p class="eyebrow">Adaptive Learning Engine</p>
-          <h2>User-Driven Intelligence Without Constant Retraining</h2>
-          <p>
-            Engineering teams can keep classification and investigation logic current through durable configuration instead of rebuilding a large model for every mapping update.
-          </p>
-        </div>
-
-        <div class="learning-features reveal">
-          <article><b>User-defined role mapping</b><p>Map continuity, supply, scan, analog, IDDQ, RF, and custom test families to engineering roles.</p></article>
-          <article><b>Flexible keyword matching</b><p>Case-insensitive matching can evolve as naming styles, test programs, and product families change.</p></article>
-          <article><b>Persistent knowledge configuration</b><p>Reusable rules remain available for future analyses and automatically refresh new results.</p></article>
-          <article><b>Reusable engineering rules</b><p>Capture site, bin, wafer, parametric, and correlation behavior in repeatable investigation logic.</p></article>
-          <article><b>Automatic refresh</b><p>Future analyses can reflect updated mappings without manual report rewrites.</p></article>
-          <article><b>No constant retraining</b><p>Teams can update mappings and rules without rebuilding a model for each change.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section download" id="download">
-      <div class="shell download-card reveal">
-        <div>
-          <p class="eyebrow">Latest Release</p>
-          <h2>Download the Latest MySTDF Release</h2>
-          <p>
-            Convert STDF files locally, generate structured analysis outputs, and explore the MySTDF engineering workflow without building custom scripts.
-          </p>
-          <p class="download-note">Portable Windows package | No Python installation required</p>
-        </div>
-        <div class="download-actions">
-          <a class="button button-primary" href="https://github.com/yrwuang/MySTDF_Tools/releases/latest" target="_blank" rel="noopener">Download Latest Release</a>
-          <a class="button button-secondary" href="https://github.com/yrwuang/MySTDF_Tools/releases/latest" target="_blank" rel="noopener">View Release Notes</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section contact" id="contact">
-      <div class="shell contact-card reveal">
-        <div>
-          <p class="eyebrow">Contact</p>
-          <h2>Discuss a MySTDF use case.</h2>
-          <p>Product inquiries, technical discussions, collaboration, and MySTDF demonstration requests.</p>
-        </div>
-        <div class="contact-actions">
-          <a class="button button-light" href="mailto:yrwuang@gmail.com?subject=BestEDA%20Inquiry">Email BestEDA</a>
-          <a class="contact-email" href="mailto:yrwuang@gmail.com">yrwuang@gmail.com</a>
+          <div id="lot-details" hidden>
+            <div class="project-heading">
+              <h3 class="scope-name"></h3>
+              <span class="scope-size"></span>
+            </div>
+            <div class="project-breakdown">
+              <div>
+                <h4 id="wafer-heading">Wafer performance</h4>
+                <table class="wafer-table" aria-labelledby="wafer-heading" aria-describedby="bin-note">
+                  <thead></thead><tbody></tbody>
+                </table>
+                <p id="bin-note" class="project-hint">Hardware bin (HB) columns show failed devices. Darker cells indicate higher counts.</p>
+              </div>
+              <div>
+                <h4 id="fail-heading">First failures by test</h4>
+                <table class="fail-table" aria-labelledby="fail-heading" aria-describedby="rate-note">
+                  <thead>
+                    <tr><th scope="col">Test</th><th scope="col">HB</th><th scope="col">Count</th><th scope="col">Fail rate</th></tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+                <p id="rate-note" class="project-hint">Each rate shows the share of tested devices that failed this test first.</p>
+              </div>
+            </div>
+          </div>
+          <details class="project-tools">
+            <summary>How to investigate a flagged lot in BestEDA</summary>
+            <p>Open the lot in the project catalog to compare wafers across databases. Identify the hardware bin with the most failures, then review the test synopsis record (TSR) for the leading test.</p>
+          </details>
+          <div class="project-exports" id="auto-report" role="region" aria-labelledby="reports-export">
+            <div class="project-heading">
+              <h3 id="reports-export">Reports &amp; Export</h3>
+              <span class="project-demo report-scope">All lots · Synthetic data</span>
+            </div>
+            <ul class="export-options">
+              <li>
+                <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 4h20M4 4v13h16V4M12 17v4m-4 0h8M7 13l3-4 3 2 4-4"/>
+                </svg>
+                <div>
+                  <h4>PowerPoint</h4>
+                  <p>Generate an engineering report with yield trends, supporting charts and possible causes to verify.</p>
+                </div>
+              </li>
+              <li>
+                <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/>
+                  <path d="M3 9h18M3 14.5h18M9 9v11m6-11v11"/>
+                </svg>
+                <div id="stdf-excel">
+                  <h4 id="export-title">Excel</h4>
+                  <p>Export measurements, test limits, Cpk and fail rates for <span class="report-workbook">the selected devices</span>.</p>
+                  <details class="workbook-stats">
+                    <summary>More workbook details</summary>
+                    <p>Review the device count, mean, sigma, percentiles, minimum and maximum for each test. Highlighted failures identify the test and device to check.</p>
+                  </details>
+                </div>
+              </li>
+              <li>
+                <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M7 9h4m-4 4h8m-8 4h5"/>
+                  <path d="M18 2q.5 4.5 5 5-4.5.5-5 5-.5-4.5-5-5 4.5-.5 5-5Z"/>
+                </svg>
+                <div>
+                  <h4>AI Summary</h4>
+                  <p class="report-summary">Share the main finding, the evidence behind it and the next check for your team.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -775,7 +941,7 @@
     <div class="shell footer-inner">
       <div class="brand footer-brand">
         <img src="assets/logo.svg" alt="" width="34" height="34">
-        <span><strong>BestEDA</strong><small>MySTDF Engineering Intelligence</small></span>
+        <span><strong>BestEDA</strong><small>Semiconductor Test Intelligence</small></span>
       </div>
       <p>&copy; <span data-year></span> BestEDA. All rights reserved.</p>
       <a href="mailto:yrwuang@gmail.com">yrwuang@gmail.com</a>
